@@ -35,7 +35,7 @@
 
 ## 参考
 
-- [打印客户端 SDK](https://print.docs.xihanfun.com/reference/client): `@xihan-print/runtime/client` 连接本地打印客户端：静默打印、写原始指令、导出 PDF、查打印机。
+- [打印客户端 SDK](https://print.docs.xihanfun.com/reference/client): `@xihan-print/runtime/client` 连接本地打印客户端：静默打印、把 PDF 打到打印机、写原始指令、导出 PDF、查打印机。
 - [模型层 core](https://print.docs.xihanfun.com/reference/core): `@xihan-print/core` 是纯 TypeScript 的模型层：模板类型、校验、编辑操作、元素登记表与分页算法，不依赖 DOM，浏览器、Node.js 与其它 JavaScript 运行环境里都能用。
 - [设计器](https://print.docs.xihanfun.com/reference/designer): `@xihan-print/designer` 的公开接口。
 - [元素](https://print.docs.xihanfun.com/reference/elements): 内置元素按物料面板的分组列出。
