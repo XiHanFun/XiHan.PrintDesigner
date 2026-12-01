@@ -27,7 +27,7 @@ use xihan_print_client_core::protocol::{Details, DocumentResource, PrintDocument
 
 use super::render::Shared;
 use super::{gtk_ffi, pdf};
-use crate::unix::GroupRender;
+use crate::unix::{GroupRender, paper_slack};
 
 /// 自定义协议
 pub(super) const SCHEME: &str = "xihan-print";
@@ -394,13 +394,6 @@ impl Page {
 
 /// 每毫米的点数
 const POINTS_PER_MM: f64 = 72.0 / 25.4;
-
-/// 纸张比这组高出的点数：WebKit 按取整后的文档宽度与纸张宽高比算每页的高度（再取整），
-/// 高出这些后每张输出页都落在一页之内，出 PDF 后再裁掉
-fn paper_slack(width_mm: f64, height_mm: f64) -> f64 {
-    let width_px = width_mm * 96.0 / 25.4;
-    (width_mm + height_mm) * POINTS_PER_MM / (width_px - 1.0).max(1.0) + 1.0
-}
 
 impl Drop for Page {
     fn drop(&mut self) {

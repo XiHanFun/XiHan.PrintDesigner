@@ -46,6 +46,13 @@ pub(crate) fn open_cups() -> Result<Arc<cups::Cups>, String> {
     cups::Cups::open().map(Arc::new)
 }
 
+/// 纸张比一组输出页高出的点数：WebKit 按取整后的文档宽度与纸张宽高比算每页的高度（再取整），
+/// 纸张高出这些后每张输出页都落在一页之内，出 PDF 后再把每页裁回输出页的尺寸
+pub(crate) fn paper_slack(width_mm: f64, height_mm: f64) -> f64 {
+    let width_px = width_mm * 96.0 / 25.4;
+    (width_mm + height_mm) * 72.0 / 25.4 / (width_px - 1.0).max(1.0) + 1.0
+}
+
 /// 要渲染成一份 PDF 的一组输出页
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct GroupRender {
@@ -78,4 +85,34 @@ pub(crate) trait PdfRenderer: Send + Sync {
 
     /// 把几份 PDF 依次合成一份，每页保持自己的尺寸
     fn merge(&self, pdfs: Vec<Vec<u8>>) -> Result<Vec<u8>, JobError>;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::paper_slack;
+
+    #[test]
+    fn keeps_every_sheet_within_one_page_of_the_taller_paper() {
+        let pixels = |millimeters: f64| millimeters * 96.0 / 25.4;
+        let points = |millimeters: f64| millimeters * 72.0 / 25.4;
+        for (width_mm, height_mm) in [
+            (210.0, 297.0),
+            (148.0, 210.0),
+            (297.0, 210.0),
+            (297.0, 420.0),
+            (215.9, 279.4),
+            (100.0, 150.0),
+            (80.0, 50.0),
+            (58.0, 40.0),
+            (20.0, 300.0),
+        ] {
+            let page_width = (pixels(width_mm) - 1.0).ceil();
+            let page_height = (page_width * (points(height_mm) + paper_slack(width_mm, height_mm)) / points(width_mm)).floor();
+            assert!(
+                page_height >= pixels(height_mm).ceil(),
+                "{width_mm}×{height_mm} mm：每页 {page_height} px，输出页 {} px",
+                pixels(height_mm)
+            );
+        }
+    }
 }

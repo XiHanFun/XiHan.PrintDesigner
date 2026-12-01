@@ -105,7 +105,7 @@ return JSON.stringify(true);
     )
 }
 
-/// 只显示列出的输出页，其余隐藏；显示的输出页下边距为 -1px，不占满整页高度；最后一张显示的输出页之后不再分页。结果是显示的张数
+/// 只显示列出的输出页，其余隐藏；最后一张显示的输出页之后不再分页。结果是显示的张数
 pub(super) fn show(sheets: &[usize]) -> String {
     let list = sheets.iter().map(usize::to_string).collect::<Vec<_>>().join(",");
     format!(
@@ -116,11 +116,9 @@ let count = 0;
 document.querySelectorAll('[data-part="sheet"]').forEach((sheet, index) => {{
   if (shown.has(index)) {{
     sheet.style.removeProperty('display');
-    sheet.style.setProperty('margin-bottom', '-1px');
     count += 1;
   }} else {{
     sheet.style.setProperty('display', 'none');
-    sheet.style.removeProperty('margin-bottom');
   }}
   if (index === last) sheet.style.setProperty('break-after', 'auto');
   else sheet.style.removeProperty('break-after');

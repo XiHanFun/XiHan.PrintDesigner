@@ -30,7 +30,7 @@ use xihan_print_client_core::protocol::{Details, PrintDocument, number};
 use super::main_thread::{OnMain, on_main, reply};
 use super::page::{Opened, Page};
 use super::{pdf, scripts};
-use crate::unix::{GroupRender, PdfRenderer};
+use crate::unix::{GroupRender, PdfRenderer, paper_slack};
 
 /// 内容规则：拦下一切地址，只放行任务文档与资源、data:、blob:、about:
 const CONTENT_RULES: &str = r#"[
@@ -202,7 +202,8 @@ impl Shared {
         Ok(pdfs)
     }
 
-    /// 只显示这组的输出页，按这组的纸张打印成 PDF 文件后读回；同一时刻只跑一个打印操作
+    /// 只显示这组的输出页，按宽同这组、高多出 paper_slack 点的纸张打印成 PDF 文件后读回，再把每页裁回这组的尺寸，
+    /// 页数与这组的输出页张数不符时 PDF_FAILED；同一时刻只跑一个打印操作
     async fn print_group(&self, page: &Arc<OnMain<Page>>, index: usize, group: &GroupRender) -> Result<Vec<u8>, JobError> {
         let shown: usize = serde_json::from_str(&call(page, scripts::show(&group.sheets)).await?)
             .map_err(|error| JobError::failure(errors::RENDER_FAILED, format!("显示第 {} 组输出页的结果读不出来：{error}", index + 1), None))?;
@@ -217,10 +218,11 @@ impl Shared {
         let _printing = self.printing.lock().await;
         let path = self.output.join(format!("{}-{}.pdf", std::process::id(), self.serial.fetch_add(1, Ordering::Relaxed)));
         let (width, height) = (points(group.width_mm), points(group.height_mm));
+        let paper_height = height + paper_slack(group.width_mm, group.height_mm);
         let finished = {
             let (page, path) = (page.clone(), path.clone());
             let keep: Box<dyn Any + Send> = Box::new(page.clone());
-            on_main(move |mtm| page.get(mtm).print(mtm, width, height, &path, keep)).await??
+            on_main(move |mtm| page.get(mtm).print(mtm, width, paper_height, &path, keep)).await??
         };
         let succeeded = finished
             .await
@@ -254,7 +256,15 @@ impl Shared {
                 Some(Details::new().with("group", index)),
             ));
         }
-        Ok(bytes)
+        let (trimmed, pages) = pdf::trim(&bytes, width, height)?;
+        if pages != group.sheets.len() {
+            return Err(JobError::failure(
+                errors::PDF_FAILED,
+                format!("{}×{} mm 这组出了 {pages} 页 PDF，输出页是 {} 张", group.width_mm, group.height_mm, group.sheets.len()),
+                Some(Details::new().with("expected", group.sheets.len()).with("actual", pages)),
+            ));
+        }
+        Ok(trimmed)
     }
 }
 
