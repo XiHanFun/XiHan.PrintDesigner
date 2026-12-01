@@ -1,5 +1,23 @@
 # @xihan-print/designer
 
+## 1.1.0
+
+### Minor Changes
+
+- f71fbbf: **新增** 打印客户端 SDK（`@xihan-print/runtime/client`）支持访问密钥：`createPrintClient` 新增 `accessKey`，握手时交给客户端。客户端设了访问密钥、页面没带或带得不对时，`connect()` 以 `ACCESS_DENIED` 拒绝，不自动重连，也不退回浏览器打印；没设访问密钥的客户端照常连上。
+
+  **新增** 设计器设置里的「本地客户端」页：「测试连接」因访问密钥不对被客户端拒绝时，连接状态显示「访问密钥不对」，不再给出下载客户端的链接。
+
+- 9f69da9: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.0.1`，宿主要把 XiHan.UI 一起升到 6.0。宿主自己用到 UI 的代码按 UI 的 6.0 升级须知迁移，`npx -y @xihan-ui/cli migrate 5 6` 能改写其中大部分。设计器自身的属性、事件与模板结构不变，外观随 UI 5.5 到 6.0 有几处变化：树的展开收起、列表增删与换位有了过渡，多选的树与列表改为行首勾选框，弹层从贴着锚点的那条边放大，面板关闭钮的叉收到 12px。
+
+### Patch Changes
+
+- Updated dependencies [f71fbbf]
+- Updated dependencies [69559e6]
+- Updated dependencies [9f69da9]
+  - @xihan-print/runtime@1.1.0
+  - @xihan-print/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes

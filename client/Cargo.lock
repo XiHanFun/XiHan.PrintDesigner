@@ -5235,7 +5235,7 @@ dependencies = [
 
 [[package]]
 name = "xihan-print-client"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "reqwest 0.12.28",
  "serde",
@@ -5252,7 +5252,7 @@ dependencies = [
 
 [[package]]
 name = "xihan-print-client-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64 0.22.1",
  "getrandom 0.3.4",
@@ -5266,7 +5266,7 @@ dependencies = [
 
 [[package]]
 name = "xihan-print-client-platform"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64 0.22.1",
  "block2",

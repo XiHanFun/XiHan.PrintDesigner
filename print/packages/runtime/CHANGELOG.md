@@ -1,5 +1,26 @@
 # @xihan-print/runtime
 
+## 1.1.0
+
+### Minor Changes
+
+- f71fbbf: **新增** 打印客户端 SDK（`@xihan-print/runtime/client`）支持访问密钥：`createPrintClient` 新增 `accessKey`，握手时交给客户端。客户端设了访问密钥、页面没带或带得不对时，`connect()` 以 `ACCESS_DENIED` 拒绝，不自动重连，也不退回浏览器打印；没设访问密钥的客户端照常连上。
+
+  **新增** 设计器设置里的「本地客户端」页：「测试连接」因访问密钥不对被客户端拒绝时，连接状态显示「访问密钥不对」，不再给出下载客户端的链接。
+
+- 69559e6: **新增** 打印客户端 SDK（`@xihan-print/runtime/client`）的打印选项与 PDF 打印：
+
+  - 打印选项：新增 `pageSet`（只打奇数页或偶数页）、`orientation`（版面方向）、`scale`（内容放进版面的方式）、`paper`（都打到指定的纸张上）与 `tray`（纸盒），`<xh-print-preview>` 的 `print()` 同样可用；导出 PDF 只用 `pageRanges`、`pageSet` 与 `color`。`printer(name)` 给出的能力新增纸盒 `trays`，指定的纸盒不存在时任务以 `TRAY_NOT_FOUND` 失败。
+  - 打印 PDF：新增 `printPdf(pdf, options)`，把现成的 PDF（`Blob`、`ArrayBuffer` 或 `Uint8Array`）交给客户端打印，按每页的尺寸匹配纸张，打印选项与 `printSheets` 相同，另可写 `docName`；PDF 超过 64 MiB 时以 `DOCUMENT_TOO_LARGE` 失败，客户端读不出这份 PDF 时以 `PDF_INVALID` 失败。客户端能力新增 `printPdf`。
+  - 旧版客户端：连着的客户端是协议次版本 0 时，任务给上面的新选项取了非缺省值，或者客户端没有 `printPdf` 能力却调用了 `printPdf`，任务以 `CAPABILITY_UNSUPPORTED` 失败、不发给客户端，`details` 带 `capability`（选项名或 `printPdf`）与客户端的协议次版本 `minor`。升级打印客户端后即可使用。
+
+- 9f69da9: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.0.1`，宿主要把 XiHan.UI 一起升到 6.0。宿主自己用到 UI 的代码按 UI 的 6.0 升级须知迁移，`npx -y @xihan-ui/cli migrate 5 6` 能改写其中大部分。设计器自身的属性、事件与模板结构不变，外观随 UI 5.5 到 6.0 有几处变化：树的展开收起、列表增删与换位有了过渡，多选的树与列表改为行首勾选框，弹层从贴着锚点的那条边放大，面板关闭钮的叉收到 12px。
+
+### Patch Changes
+
+- Updated dependencies [9f69da9]
+  - @xihan-print/core@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
