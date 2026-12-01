@@ -99,7 +99,7 @@ The documentation site is written in Chinese.
 
 ## Contributing
 
-[Issues](https://github.com/XiHanFun/XiHan.PrintDesigner/issues) and pull requests are welcome. Commits follow Conventional Commits, and changes must pass the CI gates. Community: QQ group [462371834](https://qm.qq.com/q/qYp1Urv3z2). Support the project: [sponsorship page](https://docs.xihanfun.com/cosmos/sponsor).
+[Issues](https://github.com/XiHanFun/XiHan.PrintDesigner/issues) and pull requests are welcome. Commits follow Conventional Commits, and changes must pass the CI gates. Community: QQ group [749791256](https://qm.qq.com/q/VS40ld0zKs). Support the project: [sponsorship page](https://docs.xihanfun.com/cosmos/sponsor).
 
 ## License
 

@@ -97,7 +97,7 @@ pnpm dev
 
 ## 参与
 
-欢迎提交 [Issue](https://github.com/XiHanFun/XiHan.PrintDesigner/issues) 与 Pull Request，提交遵循 Conventional Commits，改动须通过 CI 门禁。交流：QQ 群 [462371834](https://qm.qq.com/q/qYp1Urv3z2)。支持项目：[赞助页](https://docs.xihanfun.com/cosmos/sponsor)。
+欢迎提交 [Issue](https://github.com/XiHanFun/XiHan.PrintDesigner/issues) 与 Pull Request，提交遵循 Conventional Commits，改动须通过 CI 门禁。交流：QQ 群 [749791256](https://qm.qq.com/q/VS40ld0zKs)。支持项目：[赞助页](https://docs.xihanfun.com/cosmos/sponsor)。
 
 ## 许可证
 
