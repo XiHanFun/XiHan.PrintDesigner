@@ -71,13 +71,14 @@ jobs:
           Add-Printer -Name 'XiHan Print Test' -DriverName 'Generic / Text Only' -PortName $output
           "XIHAN_PRINT_TEST_PRINTER=XiHan Print Test" >> $env:GITHUB_ENV
           "XIHAN_PRINT_TEST_OUTPUT=$output" >> $env:GITHUB_ENV
-      # Linux 起 cupsd：HTML 通道用一台写文件的通用 PostScript 打印机；原始指令用一台指向本机端口的打印机，由测试自己在端口上收
+      # Linux 起 cupsd：HTML 通道用一台写文件的通用 PostScript 打印机，输出文件建在 /tmp、属 root、放开读写；
+      # 原始指令用一台指向本机端口的打印机，由测试自己在端口上收
       - name: 测试打印机（Linux）
         if: runner.os == 'Linux'
         run: |
           echo 'FileDevice Yes' | sudo tee -a /etc/cups/cups-files.conf
           sudo systemctl restart cups
-          output="$RUNNER_TEMP/xihan-print-test.out"
+          output=/tmp/xihan-print-test.out
           sudo touch "$output" && sudo chmod 666 "$output"
           sudo lpadmin -p XiHanPrintTest -E -v "file:$output" -m drv:///sample.drv/generic.ppd
           sudo lpadmin -p XiHanPrintRaw -E -v socket://127.0.0.1:9101 -m raw
@@ -91,6 +92,12 @@ jobs:
       - name: Test（虚拟显示）
         if: runner.os == 'Linux'
         run: xvfb-run -a dbus-run-session -- cargo test --workspace --locked
+      - name: CUPS 日志
+        if: failure() && runner.os == 'Linux'
+        run: |
+          lpstat -W all -o -l || true
+          sudo tail -n 200 /var/log/cups/error_log || true
+          sudo journalctl -k --no-pager | grep -i 'apparmor="DENIED"' | tail -n 20 || true
 
   package-windows:
     name: 安装包（Windows）

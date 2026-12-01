@@ -228,6 +228,11 @@ mod linux {
         error.details.as_ref().and_then(|details| details.get(key))
     }
 
+    /// 清空测试打印机的输出文件，文件本身与它的属主、权限都留着；文件不在时什么也不做
+    fn clear_output(path: &str) {
+        let _ = std::fs::OpenOptions::new().write(true).truncate(true).open(path);
+    }
+
     async fn wait_for_output(path: &str) -> Option<Vec<u8>> {
         for _ in 0..100 {
             if let Ok(data) = std::fs::read(path)
@@ -596,7 +601,7 @@ mod linux {
         let (Ok(printer), Ok(output)) = (std::env::var("XIHAN_PRINT_TEST_PRINTER"), std::env::var("XIHAN_PRINT_TEST_OUTPUT")) else {
             skip!("没有配置测试打印机（XIHAN_PRINT_TEST_PRINTER / XIHAN_PRINT_TEST_OUTPUT）");
         };
-        let _ = std::fs::remove_file(&output);
+        clear_output(&output);
         let options = PrintOptions {
             page_ranges: Some("2-3".into()),
             ..PrintOptions::default()
@@ -634,7 +639,7 @@ mod linux {
         let pages = xihan_print_client_core::pdf::page_sizes(&pdf).map_err(|error| error.to_string())?;
         let sheets = xihan_print_client_core::pdf::sheet_groups(&pages);
         let printer_pdf = printing.pdf.clone().ok_or("没有 PDF 打印")?;
-        let _ = std::fs::remove_file(&output);
+        clear_output(&output);
         let options = PrintOptions {
             page_set: PageSet::Odd,
             ..PrintOptions::default()
