@@ -2,7 +2,7 @@ name: Client
 
 on:
   push:
-    branches: [dev, preview, main]
+    branches: [dev, preview, main, fix/sharp-cori-a09c9b]
     paths: ['client/**', '.github/workflows/client.yml']
   pull_request:
     branches: [dev, preview, main]
