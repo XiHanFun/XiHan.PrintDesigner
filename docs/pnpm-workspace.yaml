@@ -18,5 +18,9 @@ minimumReleaseAgeExclude:
 trustPolicy: no-downgrade
 shellEmulator: true
 
+overrides:
+  # 上游的范围停在有安全公告的 katex 0.16；micromark-extension-math 放宽范围后删掉这一条
+  micromark-extension-math>katex: ^0.19.1
+
 allowBuilds:
   esbuild: true
