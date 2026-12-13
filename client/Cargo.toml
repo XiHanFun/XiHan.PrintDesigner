@@ -7,7 +7,7 @@ members = ["core", "platform", "app"]
 # 设计器升版时由 print/scripts/release/VersionUpgrade 一起写成 @xihan-print/* 的版本
 version = "1.1.0"
 edition = "2024"
-rust-version = "1.90"
+rust-version = "1.94"
 license = "MIT"
 authors = ["XiHanFun and contributors"]
 repository = "https://github.com/XiHanFun/XiHan.PrintDesigner"
@@ -28,10 +28,10 @@ getrandom = "0.3"
 zip = { version = "9.9", default-features = false, features = ["deflate"] }
 reqwest = { version = "0.12", default-features = false, features = ["native-tls", "stream", "gzip"] }
 
-tauri = { version = "2.12", features = ["tray-icon", "image-png"] }
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
 tauri-build = { version = "2", features = [] }
 tauri-plugin-single-instance = "2"
-tauri-plugin-dialog = "2"
+tauri-plugin-dialog = "2.9"
 tauri-plugin-opener = "2"
 
 windows = "0.62"
@@ -45,9 +45,9 @@ objc2-pdf-kit = "0.3"
 block2 = "0.6"
 dispatch2 = "0.3"
 
-gtk = "0.18"
-glib = "0.18"
-webkit2gtk = { version = "2.0", features = ["v2_40"] }
+gtk = "0.19"
+glib = "0.22"
+webkit2gtk = { version = "3.1", features = ["v2_40"] }
 libc = "0.2"
 
 [workspace.lints.rust]

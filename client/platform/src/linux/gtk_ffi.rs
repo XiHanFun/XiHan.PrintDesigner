@@ -8,8 +8,8 @@ use std::cell::RefCell;
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
 use std::rc::Rc;
 
-use glib::ObjectType;
 use glib::ffi::{GFALSE, GTRUE, gboolean, gpointer};
+use glib::object::ObjectType;
 use glib::translate::{FromGlibPtrFull, ToGlibPtr};
 use tokio::sync::oneshot;
 
