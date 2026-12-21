@@ -518,7 +518,8 @@ const NO_GUIDES: DesignerGuides = { x: [], y: [] }
 /** 属性面板自带编辑器的编辑方式。 */
 const BUILTIN_CONTROLS: ReadonlySet<string> = new Set(BUILTIN_CONTROL_KINDS)
 
-/** 不是外框的区、由设计器自己开关的面板：画布右侧的翻页条与标尺。 */
+/** 单元格样式自成一组时的分组 id，依次是表头、表体与表格部位自己的样式。 */
+const CELL_STYLE_GROUPS = ['header.style', 'body.style', 'style'] as const
 
 /** 物料面板里字段那一组的 id。 */
 const FIELD_GROUP_ID = 'fields'
@@ -3005,11 +3006,15 @@ export class XhPrintDesigner extends XhReactiveElement {
     this.#labelProperties(panel, kind, t)
   }
 
-  /** 属性零件的分组次序与文案：分组名、属性名（对象种类上的压过通用的，拆开的分项写成「父项 · 分项」）、选项名与单位。 */
+  /** 属性零件的分组次序与文案：分组名、属性名（对象种类上的压过通用的，拆开的分项写成「父项 · 分项」，分组就是父项时只写分项）、选项名与单位。 */
   #labelProperties(panel: XhDesignerPropertiesElement, kind: string, t: PrintDesignerTranslations): void {
-    panel.groupOrder = kind === 'page' ? PAGE_PROPERTY_GROUPS : PROPERTY_GROUPS
-    panel.groupLabel = group => t.propertyGroups[group as PropertyGroup] ?? group
-    panel.labelOf = descriptor => this.#propertyName(kind, descriptor, t)
+    // 单元格样式各成一组，接在「表格」后面
+    panel.groupOrder = kind === 'page' ? PAGE_PROPERTY_GROUPS : PROPERTY_GROUPS.flatMap(group => group === 'table' ? [group, ...CELL_STYLE_GROUPS] : [group])
+    panel.groupLabel = group => t.propertyGroups[group as PropertyGroup] ?? t.propertyNames[`${kind}:${group}`] ?? t.propertyNames[group] ?? group
+    panel.labelOf = (descriptor) => {
+      const { labelKey, labelParent, group } = descriptor as ExpandedDescriptor
+      return this.#propertyName(kind, labelKey !== undefined && labelParent === group ? { ...descriptor, labelParent: undefined } as ExpandedDescriptor : descriptor, t)
+    }
     panel.optionLabel = (descriptor, option) => {
       const value = String(option.value)
       return option.label ?? t.propertyOptions[`${formatJsonPath(descriptor.path)}=${value}`] ?? t.propertyOptions[value] ?? value
@@ -3108,7 +3113,7 @@ export class XhPrintDesigner extends XhReactiveElement {
           const title = typeof item.title === 'string' && item.title !== '' ? item.title : undefined
           const text = kind === 'column' ? title ?? t.newColumnTitle(index + 1) : `${t.tableParts.footerRow} ${index + 1}`
           const face = createAuthoredElement(doc, 'button', { 'data-xh-part': 'root', 'type': 'button', 'disabled': tableId === undefined }, [text])
-          const button = createAuthoredElement(doc, 'xh-button', { 'variant': 'ghost', 'size': 'sm', 'full-width': true, 'data-part': 'part-item' }, [face])
+          const button = createAuthoredElement(doc, 'xh-button', { 'variant': 'outline', 'size': 'sm', 'data-part': 'part-item' }, [face])
           button.addEventListener('click', () => {
             if (tableId !== undefined)
               this.#selectTablePart(tableId, kind === 'column' ? { kind, elementId: tableId, columnId: id } : { kind, elementId: tableId, rowId: id })

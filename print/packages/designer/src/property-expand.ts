@@ -25,7 +25,7 @@ export const VIEW_KEY = '$view'
 
 /**
  * 拆出来的一项：路径本身查不到名字时，名字由 labelKey 查出；给了 labelParent 时再与它查出的名字
- * 合成「复合属性 · 分项」。两者都是属性名文案里的键。
+ * 合成「复合属性 · 分项」。两者都是属性名文案里的键。分组就是 labelParent 时面板上只写分项的名字，前一半已经是组名。
  */
 export type ExpandedDescriptor = DesignerPropertyDescriptor & { readonly labelKey?: string, readonly labelParent?: string }
 
@@ -312,11 +312,12 @@ const EXPANDERS: Readonly<Record<string, Expander>> = {
       ],
     })
   },
+  // 单元格样式自成一组，组名取这个属性的名字
   cellStyle: (descriptor) => {
     const { path } = descriptor
     const parent = formatJsonPath(path)
     const at = (key: string): JsonPath => [...path, key]
-    const item = (key: string, control: PropertyControl): ExpandedDescriptor => part(descriptor, at(key), control, `cellStyle/${key}`, undefined, parent)
+    const item = (key: string, control: PropertyControl): ExpandedDescriptor => ({ ...part(descriptor, at(key), control, `cellStyle/${key}`, undefined, parent), group: parent })
     return {
       descriptors: [
         item('fontFamily', { kind: 'text' }),

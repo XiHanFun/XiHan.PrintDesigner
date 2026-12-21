@@ -3,7 +3,7 @@
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  */
 
-// 设计器自带的复合属性编辑器。四边边框：上、右、下、左四个页签，每边一个开关，开时下面是线宽、线型与颜色。
+// 设计器自带的复合属性编辑器。四边边框：上、右、下、左四个页签，每边一个开关，开时多出线宽、线型与颜色，四项两两并排。
 // 值格式：先选种类，常用格式交给库内的格式输入框，值映射是一张两列的表，表达式是表达式输入框。
 // 能用内建编辑方式表达的字段都用 designer-shell 的 createPropertyField 建，与属性面板同一套。
 // 上下文里的里层问题标到对应的子项上：子项旁边显示问题文字，子项的控件标无效并经 aria-describedby 接上这段文字。
@@ -17,7 +17,7 @@ import type { ExpressionEngine } from '@xihan-ui/expression'
 import { STROKE_STYLES } from '@xihan-print/core'
 import { createCounterIdGenerator } from '@xihan-ui/core'
 import { isJsonPathPrefix, isPlainObject, jsonEquals } from '@xihan-ui/core/json'
-import { createPropertyField } from '@xihan-ui/designer-shell'
+import { createPropertyField, createPropertyFieldGrid } from '@xihan-ui/designer-shell'
 import { createExpressionCheck } from '@xihan-ui/expression'
 import { createAuthoredElement, setText } from '@xihan-ui/web-components/authoring'
 import { defaultStroke } from './property-expand'
@@ -105,10 +105,9 @@ function strokeOf(value: unknown): Stroke | undefined {
   return typeof width === 'number' && typeof style === 'string' && typeof color === 'string' ? { width, style, color } : undefined
 }
 
-/** 一边的字段：开关，开时下面是线宽、线型与颜色。 */
+/** 一边的字段：开关，开时多出线宽、线型与颜色。 */
 interface SideFields {
   readonly toggle: PropertyField
-  readonly settings: HTMLElement
   readonly width: PropertyField
   readonly style: PropertyField
   readonly color: PropertyField
@@ -162,6 +161,7 @@ export function borderSidesEditor(host: CompositeEditorHost): DesignerPropertyEd
         ownerDocument: doc,
         control,
         label,
+        span: 'half',
         required: control.kind !== 'boolean',
         setValue,
         commit: () => context.commit(),
@@ -182,9 +182,8 @@ export function borderSidesEditor(host: CompositeEditorHost): DesignerPropertyEd
         if (typeof value === 'string')
           change(side, { color: value })
       })
-      const settings = createAuthoredElement(doc, 'div', { 'data-part': 'border-side-stroke' }, [width.element, style.element, color.element])
-      tabs.append(createAuthoredElement(doc, 'div', { 'slot': `panel:${side}`, 'data-part': 'border-side' }, [toggle.element, settings]))
-      return [side, { toggle, settings, width, style, color }]
+      tabs.append(createAuthoredElement(doc, 'div', { 'slot': `panel:${side}`, 'data-part': 'border-side' }, [createPropertyFieldGrid(doc, [toggle, width, style, color])]))
+      return [side, { toggle, width, style, color }]
     }))
     const render = (next: typeof initial): void => {
       context = next
@@ -196,7 +195,8 @@ export function borderSidesEditor(host: CompositeEditorHost): DesignerPropertyEd
         const fields = sides.get(side)!
         const stroke = values[side]
         fields.toggle.update({ value: stroke !== undefined, readonly, label: name(`borderSides/${side}`) })
-        fields.settings.hidden = stroke === undefined
+        for (const field of [fields.width, fields.style, fields.color])
+          field.element.hidden = stroke === undefined
         if (stroke === undefined)
           continue
         fields.width.update({ value: stroke.width, readonly, label: name('stroke/width') })
@@ -310,12 +310,12 @@ export function valueFormatEditor(host: CompositeEditorHost): DesignerPropertyEd
       setValue: value => writeMap({ fallback: typeof value === 'string' ? value : '' }),
       commit: () => context.commit(),
     }, { value: undefined })
-    const mapPart = createAuthoredElement(doc, 'div', { 'data-part': 'value-map' }, [entries.element, fallback.element])
+    const mapPart = createAuthoredElement(doc, 'div', { 'data-part': 'value-map' }, [createPropertyFieldGrid(doc, [entries, fallback])])
     const expression = createAuthoredElement(doc, 'xh-expression-input', { size: 'sm' }) as ControlElement & { check?: unknown }
     const parts: Readonly<Record<Exclude<ValueFormatKind, 'none'>, HTMLElement>> = { format, map: mapPart, expression }
     const formatIssue = issueText()
     const expressionIssue = issueText()
-    const root = createAuthoredElement(doc, 'div', { 'data-part': 'value-format' }, [kind.element, format, formatIssue.element, mapPart, expression, expressionIssue.element])
+    const root = createAuthoredElement(doc, 'div', { 'data-part': 'value-format' }, [createPropertyFieldGrid(doc, [kind]), format, formatIssue.element, mapPart, expression, expressionIssue.element])
 
     format.addEventListener('value-change', (event) => {
       event.stopPropagation()

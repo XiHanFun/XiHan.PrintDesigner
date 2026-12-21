@@ -241,22 +241,21 @@ xh-print-designer [data-part='band-menu'] {
   translate: calc(-1 * var(--xh-space-2) / var(--xh-print-designer-zoom)) 0;
 }
 
+/* 表格的列与表尾行：条目并排，放不下时折行；条目的问题文字单占一行 */
 xh-print-designer [data-part='part-list'] {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--xh-space-1);
 }
 
-/* 四边边框：每个页签里开关在上，线宽、线型、颜色依次往下 */
-xh-print-designer [data-part='border-side'],
-xh-print-designer [data-part='border-side-stroke'] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--xh-space-3);
+xh-print-designer [data-part='part-list'] > [data-part='editor-issue'] {
+  flex: 1 0 100%;
 }
 
-xh-print-designer [data-part='border-side-stroke'][hidden] {
-  display: none;
+/* 四边边框：页签与下面的字段贴紧 */
+xh-print-designer [data-part='border-sides'] {
+  --xh-tabs-gap: var(--xh-space-1_5);
+  --xh-tabs-content-py: 0;
 }
 
 /* 值格式：种类下拉在上，下面是当前种类的编辑区；值映射的表下面是没有命中时的文本 */
@@ -264,7 +263,7 @@ xh-print-designer [data-part='value-format'],
 xh-print-designer [data-part='value-map'] {
   display: flex;
   flex-direction: column;
-  gap: var(--xh-space-3);
+  gap: var(--xh-space-1_5);
 }
 
 xh-print-designer [data-part='value-map'][hidden] {

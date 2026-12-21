@@ -790,13 +790,16 @@ describe('<xh-print-designer>', () => {
     const label = (field: Element): string | null => field.closest('[data-part="property"]')!.querySelector('[data-xh-part="label"]')!.textContent
     const border = (): unknown => (designer.schema.pages[0]!.elements[0] as { box?: { border?: unknown } }).box?.border
     expect([label(toggle('top')), toggle('top').checked]).toEqual(['Top border', false])
-    expect(side('top').querySelector<HTMLElement>('[data-part="border-side-stroke"]')!.hidden).toBe(true)
+    const stroke = (name: string): unknown[] => ['xh-number-field', 'xh-select', 'xh-color-field'].map(tag => side(name).querySelector(tag)!.closest<HTMLElement>('[data-part="property"]')!.hidden)
+    expect(stroke('top')).toEqual([true, true, true])
 
     toggle('top').dispatchEvent(new CustomEvent('checked-change', { detail: { checked: true }, bubbles: true }))
     expect(border()).toEqual({ top: { width: 0.2, style: 'solid', color: '#000000' } })
     await designer.updateComplete
     await panel.updateComplete
-    expect([toggle('top').checked, side('top').querySelector<HTMLElement>('[data-part="border-side-stroke"]')!.hidden]).toEqual([true, false])
+    expect([toggle('top').checked, stroke('top')]).toEqual([true, [false, false, false]])
+    // 开关、线宽、线型与颜色两两并排
+    expect(Array.from(side('top').querySelectorAll<HTMLElement>('[data-part="property"]'), item => item.dataset.span)).toEqual(['half', 'half', 'half', 'half'])
     const width = side('top').querySelector('xh-number-field') as HTMLElement & { value?: string }
     expect([width.value, width.querySelector('[data-xh-part="suffix"]')!.textContent, label(width)]).toEqual(['0.2', 'mm', 'Width'])
     const style = side('top').querySelector('xh-select')!
@@ -820,7 +823,7 @@ describe('<xh-print-designer>', () => {
     expect(border()).toBeUndefined()
   })
 
-  it('纸张：选预设整体写入，改宽高时去掉预设，选自定义只去掉预设；水印前面有开关，分项按「水印 · 分项」命名', async () => {
+  it('纸张：选预设整体写入，改宽高时去掉预设，选自定义只去掉预设；水印前面有开关，分项在自己的分组里只写分项名', async () => {
     const panel = designer.querySelector('xh-designer-properties')!
     const target = (): { kind: string, id: string, value: unknown, descriptors: readonly { path: readonly (string | number)[] }[] } => panel.targets![0]!
     const change = (path: (string | number)[], value: unknown): void => {
@@ -829,7 +832,7 @@ describe('<xh-print-designer>', () => {
     }
     const view = (): Record<string, unknown> => (target().value as { $view: Record<string, unknown> }).$view
     const label = (path: string): string => panel.labelOf!(target().descriptors.find(descriptor => descriptor.path.join('.') === path)! as never)
-    expect([view()['paper:paper'], label('$view.paper:paper'), label('paper.width')]).toEqual(['A4', 'Paper · Size', 'Paper · Width'])
+    expect([view()['paper:paper'], label('$view.paper:paper'), label('paper.width')]).toEqual(['A4', 'Size', 'Width'])
     change(['$view', 'paper:paper'], 'A5')
     expect(designer.schema.pages[0]!.paper).toEqual({ preset: 'A5', width: 148, height: 210 })
     change(['paper', 'width'], 150)
@@ -844,7 +847,7 @@ describe('<xh-print-designer>', () => {
     change(['$view', 'present:watermark'], true)
     expect(designer.schema.pages[0]!.watermark).toMatchObject({ text: '', opacity: 0.1 })
     await designer.updateComplete
-    expect(label('watermark.opacity')).toBe('Watermark · Opacity')
+    expect(label('watermark.opacity')).toBe('Opacity')
     change(['watermark', 'text'], '样稿')
     expect(designer.schema.pages[0]!.watermark!.text).toBe('样稿')
   })
@@ -868,7 +871,7 @@ describe('<xh-print-designer>', () => {
     expect((find('content.kind').control as { appearance?: string }).appearance).toBe('dropdown')
     expect(find('content.field').control).toEqual({ kind: 'dataField', kinds: ['value'] })
     expect(panel.dataFields).toBe(designer.fields)
-    expect([panel.labelOf!(find('content.kind') as never), panel.labelOf!(find('content.template') as never)]).toEqual(['Content', 'Content · Template'])
+    expect([panel.labelOf!(find('content.kind') as never), panel.labelOf!(find('content.template') as never)]).toEqual(['Content', 'Template'])
     change(['content', 'kind'], 'template')
     expect(designer.schema.pages[0]!.elements[0]).toMatchObject({ content: { kind: 'template', template: '' } })
 
@@ -970,7 +973,7 @@ describe('<xh-print-designer>', () => {
     expect([['value', 'label'].map(column => cell(0, column).getAttribute('aria-label')), map.querySelector('xh-checkbox')]).toEqual([['Value of entry 1', 'Display text of entry 1'], null])
     cell(0, 'value').dispatchEvent(new CustomEvent('value-change', { detail: { value: 'M' }, bubbles: true }))
     cell(0, 'label').dispatchEvent(new CustomEvent('value-change', { detail: { value: '男' }, bubbles: true }))
-    const fallback = editor.querySelectorAll('[data-part="value-map"] > [data-part="property"]')[1]!.querySelector<Control>('xh-text-field')!
+    const fallback = editor.querySelectorAll('[data-part="value-map"] > [data-part="field-grid"] > [data-part="property"]')[1]!.querySelector<Control>('xh-text-field')!
     expect(fallback.closest('[data-part="property"]')!.querySelector('[data-xh-part="label"]')!.textContent).toBe('Text when nothing matches')
     fallback.dispatchEvent(new CustomEvent('value-change', { detail: { value: '未知' }, bubbles: true }))
     expect(format()).toEqual({ kind: 'map', entries: [{ value: 'M', label: '男' }], fallback: '未知' })
@@ -1008,6 +1011,23 @@ describe('<xh-print-designer>', () => {
     const element = designer.schema.pages[0]!.elements.find(item => item.id === 'n') as { format: string }
     expect(element.format).toBe('第 {{$page}} 页{{$pages}}')
     expect(editor.querySelector('[data-xh-part="description"]')!.textContent).toBe('Preview: 第 一 页三')
+  })
+
+  it('表格：表头样式、表体样式接在「表格」后面各成一组，组里只写分项名；撤销说明仍写「组 · 分项」', async () => {
+    const panel = designer.querySelector('xh-designer-properties')!
+    designer.select({ elements: ['t'] })
+    await designer.updateComplete
+    const { descriptors, kind, id } = panel.targets![0]!
+    const groupOf = (path: string): string => descriptors.find(descriptor => descriptor.path.join('.') === path)!.group!
+    expect([groupOf('header.visible'), groupOf('header.style.fontSize'), groupOf('body.style.bold')]).toEqual(['table', 'header.style', 'body.style'])
+    const order = panel.groupOrder!
+    expect(order.slice(order.indexOf('table'), order.indexOf('table') + 3)).toEqual(['table', 'header.style', 'body.style'])
+    expect(['table', 'header.style', 'body.style'].map(group => panel.groupLabel!(group))).toEqual(['Table', 'Header style', 'Body style'])
+    const label = (path: string): string => panel.labelOf!(descriptors.find(descriptor => descriptor.path.join('.') === path)! as never)
+    expect([label('header.style.fontSize'), label('body.style.bold')]).toEqual(['Font size', 'Bold'])
+    panel.dispatchEvent(new CustomEvent('property-change', { detail: { path: ['header', 'style', 'fontSize'], value: 12, targets: [{ kind, id }], merge: 'm' } }))
+    await designer.updateComplete
+    expect(designer.querySelector('[data-part="command-bar"] button[value="undo"]')!.getAttribute('aria-label')).toContain('Header style · Font size')
   })
 
   it('表格的列与表尾行列成条目，点一下进入表格编辑态并选中该部位；宿主给了编辑器时用宿主的', async () => {
