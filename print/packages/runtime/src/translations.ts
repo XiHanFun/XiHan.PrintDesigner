@@ -141,17 +141,25 @@ export interface PrintDesignerTranslations {
   readonly newColumnTitle: (position: number) => string
   /** 物料面板的标题。 */
   readonly palette: string
-  /** 物料面板里按 fields 列出的字段那一组的名称。 */
+  /** 字段面板的标题。 */
   readonly fieldGroup: string
   /** 属性面板的标题。 */
   readonly properties: string
   /** 问题列表的标题。 */
   readonly issues: string
-  /** 物料面板头里的帮助。 */
+  /** 物料面板的帮助。 */
   readonly paletteHelp: string
-  /** 属性面板头里的帮助。 */
+  /** 字段面板的帮助。 */
+  readonly fieldsHelp: string
+  /** 字段面板搜索框的名字与占位文字。 */
+  readonly fieldsSearch: string
+  /** 字段面板里搜不到时的说明。 */
+  readonly fieldsNoMatches: string
+  /** 还没有字段时字段面板里的说明。 */
+  readonly fieldsEmpty: string
+  /** 属性面板的帮助。 */
   readonly propertiesHelp: string
-  /** 问题列表面板头里的帮助。 */
+  /** 问题列表面板的帮助。 */
   readonly issuesHelp: string
   /** 设置对话框里设计器自己那一页（打印方式与画布偏好）的名称。 */
   readonly settingsPrint: string
@@ -169,7 +177,7 @@ export interface PrintDesignerTranslations {
   /** 设置「打印」分区：标尺开关。 */
   readonly settingsRulers: string
   readonly settingsRulersHint: string
-  /** 新手引导里打印自己的几步：页眉页脚、页面模板、字段物料与打印。 */
+  /** 新手引导里打印自己的几步：页眉页脚、页面模板、字段面板与打印。 */
   readonly tourSteps: Readonly<Record<PrintTourStepKey, PrintTourStepTranslations>>
   /** 设置对话框「帮助」页的几段操作说明。 */
   readonly helpNotes: readonly string[]

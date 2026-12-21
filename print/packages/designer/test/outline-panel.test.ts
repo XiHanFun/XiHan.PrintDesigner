@@ -71,8 +71,8 @@ function bodyIds(): string[] {
 }
 
 describe('页面结构面板', () => {
-  it('缺省停在左栏物料下面，面板头写标题与图标；「面板」菜单与 panel:outline 能开关它', async () => {
-    expect(frame().resolvedLayout.docks.start.slice(0, 2)).toEqual(['palette', 'outline'])
+  it('缺省停在左栏物料与字段后面，写标题与图标；「面板」菜单与 panel:outline 能开关它', async () => {
+    expect(frame().resolvedLayout.docks.start.slice(0, 3)).toEqual(['palette', 'fields', 'outline'])
     const region = frame().regions!.find(item => item.name === 'outline')!
     expect([region.title, region.icon?.name]).toEqual(['Structure', 'list-tree'])
     expect(frame().panelEntries().map(entry => entry.name)).toContain('outline')

@@ -61,10 +61,21 @@ function region(name: string): DesignerFrameRegion {
   return frame().regions!.find(item => item.name === name)!
 }
 
-describe('外框卡片', () => {
-  it('物料、属性与问题画成卡片：面板头写标题、图标与帮助，属性面板的副标题是当前编辑的对象；零件不画自己的标题', async () => {
-    expect(['palette', 'properties', 'issues'].map(name => [region(name).title, typeof region(name).help, region(name).icon?.name])).toEqual([
+/** 从面板「更多」菜单里关掉一块面板。 */
+async function closePanel(name: string): Promise<void> {
+  const trigger = frame().querySelector<HTMLElement>(`[data-part="tab-tools"][data-panel="${name}"] [data-part="panel-menu-trigger"]`)!
+  trigger.click()
+  await settle()
+  const menu = Array.from(frame().querySelectorAll<HTMLElement & { anchor?: Element | null }>('[data-part="menus"] > xh-menu')).find(item => item.anchor === trigger)!
+  menu.dispatchEvent(new CustomEvent('item-select', { detail: { value: 'hide' }, bubbles: true }))
+  await settle()
+}
+
+describe('外框面板', () => {
+  it('物料、字段、属性与问题写标题、图标与帮助，属性面板的副标题是当前编辑的对象；零件不画自己的标题', async () => {
+    expect(['palette', 'fields', 'properties', 'issues'].map(name => [region(name).title, typeof region(name).help, region(name).icon?.name])).toEqual([
       ['Elements', 'string', 'layout-grid'],
+      ['Fields', 'string', 'database'],
       ['Properties', 'string', 'sliders-horizontal'],
       ['Problems', 'string', 'circle-alert'],
     ])
@@ -74,16 +85,23 @@ describe('外框卡片', () => {
     designer.select({ elements: ['a'] })
     await settle()
     expect(region('properties').subtitle).toBe('Text a')
-    expect(frame().querySelector('[data-region="properties"] [data-part="panel-subtitle"]')!.textContent).toBe('Text a')
+    expect(frame().querySelector('[data-part="tab-tools"][data-panel="properties"] [data-part="panel-subtitle"]')!.textContent).toBe('Text a')
     const parts = ['xh-designer-palette', 'xh-designer-properties', 'xh-designer-issues'].map(tag => designer.querySelector<HTMLElement & { headless?: boolean }>(tag)!)
     expect(parts.map(element => element.headless)).toEqual([true, true, true])
   })
 
-  it('点面板头的关闭钮隐藏这块面板：整份布局写进设置的 layout.panels 并派发 settings-change，标尺照原样', async () => {
+  it('左、右、下三栏各一个面板，停在一栏的面板都是它的选项卡：左栏物料、字段与页面结构，右栏属性，下栏问题；预览态撤掉字段一页', async () => {
+    const tabs = (dock: string): (string | null)[] => Array.from(frame().querySelectorAll(`[data-part="dock"][data-dock="${dock}"] [data-xh-part="trigger"][value]`), node => node.textContent)
+    expect(['start', 'end', 'bottom'].map(tabs)).toEqual([['Elements', 'Fields', 'Structure'], ['Properties'], ['Problems']])
+    designer.mode = 'preview'
+    await settle()
+    expect(frame().regions!.map(item => item.name)).not.toContain('fields')
+  })
+
+  it('面板「更多」菜单里的关闭隐藏这块面板：整份布局写进设置的 layout.panels 并派发 settings-change，标尺照原样', async () => {
     const seen: string[] = []
     designer.addEventListener('settings-change', event => seen.push((event as CustomEvent<{ key: string }>).detail.key))
-    frame().querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
-    await settle()
+    await closePanel('palette')
     expect(seen).toEqual(['layout.panels'])
     const layout = designer.settings!['layout.panels'] as { readonly hidden: readonly string[] }
     expect([layout.hidden, frame().showsPanel('palette'), frame().showsPanel('properties')]).toEqual([['history', 'palette'], false, true])
@@ -108,11 +126,11 @@ describe('外框卡片', () => {
 })
 
 describe('问题计数', () => {
-  it('错误、警告数在问题卡片的面板头里，零件里不再有；条数照旧随校验变', async () => {
+  it('错误、警告数在问题面板的操作钮里，零件里不再有；条数照旧随校验变', async () => {
     designer.execute([{ type: 'moveElements', ids: ['a'], dx: 200, dy: 0 }])
     await Promise.resolve()
     await settle()
-    const actions = frame().querySelector('[data-region="issues"] [data-part="panel-actions"]')!
+    const actions = frame().querySelector('[data-part="tab-tools"][data-panel="issues"] [data-part="panel-actions"]')!
     const summary = actions.querySelector('[data-part="filter"]')!
     expect(summary).not.toBeNull()
     expect(designer.querySelector('xh-designer-issues')!.querySelector('[data-part="filter"]')).toBeNull()
@@ -199,8 +217,7 @@ describe('翻页条', () => {
     expect(frame().showsPanel('pages')).toBe(false)
     designer.settings = {}
     await settle()
-    frame().querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
-    await settle()
+    await closePanel('palette')
     expect([frame().showsPanel('pages'), frame().showsPanel('palette')]).toEqual([true, false])
   })
 })
@@ -231,15 +248,15 @@ describe('工具栏末组', () => {
     }
   })
 
-  it('「面板」点开一张锚在按钮上的菜单，列出物料、属性、问题、翻页条、小地图、页面结构与历史记录，勾选的显示；点一项开关它，布局写进设置', async () => {
+  it('「面板」点开一张锚在按钮上的菜单，列出物料、字段、属性、问题、翻页条、小地图、页面结构与历史记录，勾选的显示；点一项开关它，布局写进设置', async () => {
     const button = toolbarItem('panels')
     button.click()
     await settle()
     type MenuHost = HTMLElement & { open?: boolean, anchor?: HTMLElement | null, collection?: readonly { value: string }[], checkboxValue?: readonly string[] }
     const menu = designer.querySelector<MenuHost>('[data-part="command-bar"] xh-menu')!
     expect([menu.open, menu.anchor]).toEqual([true, button])
-    const panels = ['item:palette', 'item:properties', 'item:issues', 'item:pages', 'item:minimap', 'item:outline']
-    expect(menu.collection!.map(item => item.value).slice(0, 7)).toEqual([...panels, 'item:history'])
+    const panels = ['item:palette', 'item:fields', 'item:properties', 'item:issues', 'item:pages', 'item:minimap', 'item:outline']
+    expect(menu.collection!.map(item => item.value).slice(0, 8)).toEqual([...panels, 'item:history'])
     expect(menu.checkboxValue).toEqual(panels)
     const seen: string[] = []
     designer.addEventListener('settings-change', event => seen.push((event as CustomEvent<{ key: string }>).detail.key))
@@ -345,8 +362,7 @@ describe('状态栏', () => {
     designer.settings = { 'general.statusBar': false }
     await settle()
     expect([frame().showsPanel('status'), frame().regions!.some(region => region.name === 'status')]).toEqual([false, false])
-    frame().querySelector<HTMLButtonElement>('[data-region="palette"] [data-part="panel-close"]')!.click()
-    await settle()
+    await closePanel('palette')
     expect([designer.settings!['general.statusBar'], frame().showsPanel('status')]).toEqual([false, false])
     designer.settings = { 'layout.panels': designer.settings!['layout.panels']! }
     await settle()

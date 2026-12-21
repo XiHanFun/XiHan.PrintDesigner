@@ -141,6 +141,7 @@ export function printMenubarLayout(commands: DesignerCommandTable<never>, elemen
  */
 export const PRINT_DESIGNER_PANELS = {
   palette: 'palette',
+  fields: 'fields',
   outline: 'outline',
   properties: 'properties',
   history: 'history',
@@ -236,7 +237,7 @@ export interface PrintDesignerModel {
   readonly settings: readonly DesignerSettingsSection[]
   /** 新手引导里设计器与各扩展的步骤，按登记顺序；designer-shell 的通用步骤由零件自带。 */
   readonly tourSteps: readonly DesignerTourStep<PrintDesignerContext>[]
-  /** 各扩展的物料来源，按 order 排；分组接在内置的元素分组与字段分组后面。 */
+  /** 各扩展的物料来源，按 order 排；分组接在内置的元素分组后面。 */
   readonly paletteSources: readonly DesignerPaletteSource<PrintDesignerContext, PrintPaletteDrop>[]
   /** 菜单栏上的菜单：designer-shell 内置的文件、编辑、视图、帮助在前，各扩展登记的按顺序在后。 */
   readonly menubarMenus: readonly DesignerMenubarMenu<PrintDesignerContext>[]
@@ -253,15 +254,15 @@ function tourStep(key: PrintTourStepKey, target: DesignerTourTarget, order: numb
 }
 
 /**
- * 新手引导里打印自己的几步，排在通用步骤之后：插入菜单、页眉页脚、页面菜单、页面模板、字段物料与打印。两张菜单的步骤指向
- * 菜单栏上的入口；字段物料与打印的说明带一句它们也在「文件」菜单里。目标看不见的那步由零件跳过。
+ * 新手引导里打印自己的几步，排在通用步骤之后：插入菜单、页眉页脚、页面菜单、页面模板、字段面板与打印。两张菜单的步骤指向
+ * 菜单栏上的入口；字段面板与打印的说明带一句它们也在「文件」菜单里。目标看不见的那步由零件跳过。
  */
 export const PRINT_TOUR_STEPS: readonly DesignerTourStep<PrintDesignerContext>[] = [
   tourStep('insert', { menubar: PRINT_MENUBAR_MENUS.insert }, 100),
   tourStep('bands', { selector: '[data-part="band-menu"][data-region="header"]' }, 110),
   tourStep('page', { menubar: PRINT_MENUBAR_MENUS.page }, 120),
   tourStep('pages', { panel: PRINT_DESIGNER_PANELS.pages }, 130),
-  tourStep('fields', { panel: PRINT_DESIGNER_PANELS.palette }, 140),
+  tourStep('fields', { panel: PRINT_DESIGNER_PANELS.fields }, 140),
   tourStep('print', { command: 'print' }, 150),
 ]
 

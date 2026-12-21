@@ -521,17 +521,19 @@ const BUILTIN_CONTROLS: ReadonlySet<string> = new Set(BUILTIN_CONTROL_KINDS)
 /** 单元格样式自成一组时的分组 id，依次是表头、表体与表格部位自己的样式。 */
 const CELL_STYLE_GROUPS = ['header.style', 'body.style', 'style'] as const
 
-/** 物料面板里字段那一组的 id。 */
+/** 字段面板里那一组的 id。 */
 const FIELD_GROUP_ID = 'fields'
 
-/** 字段物料条目：说明写字段路径，与名称相同时不写；能放上画布的带着生成元素的参数，其余只作浏览。 */
-function fieldItem(node: FieldPaletteNode): DesignerPaletteItem {
+/** 字段面板的一个条目：图标取它会生成的元素；说明写字段路径，与名称相同时不写；能放上画布的带着生成元素的参数，其余只作浏览。 */
+function fieldItem(node: FieldPaletteNode, iconOf: (type: FieldPlacement['type']) => IconRecord | undefined): DesignerPaletteItem {
+  const icon = node.placement === undefined ? undefined : iconOf(node.placement.type)
   return {
     id: node.id,
     label: node.label,
+    ...(icon === undefined ? {} : { icon }),
     ...(node.path === node.label ? {} : { description: node.path }),
     ...(node.placement === undefined ? { browseOnly: true } : { payload: node.placement }),
-    ...(node.children === undefined ? {} : { children: node.children.map(fieldItem) }),
+    ...(node.children === undefined ? {} : { children: node.children.map(child => fieldItem(child, iconOf)) }),
   }
 }
 
@@ -549,6 +551,8 @@ interface Layers {
   /** 外框最上一条的菜单栏，窄屏时收成一颗「菜单」钮。 */
   readonly menubar: CommandMenubar<PrintDesignerContext>
   readonly palette: XhDesignerPaletteElement
+  /** 字段面板：宿主给的字段按树一行一个，拖到纸上就绑好数据。 */
+  readonly fields: XhDesignerPaletteElement
   readonly issues: XhDesignerIssuesElement
   readonly properties: XhDesignerPropertiesElement
   readonly toolbar: HTMLElement
@@ -583,8 +587,8 @@ interface Layers {
   readonly jsonEditor: XhDesignerJsonEditorElement
   /** 画布左下角的小地图：按页显示纸张与元素，按下或拖动把视口中心移过去。 */
   readonly minimap: XhDesignerMinimapElement
-  /** 物料面板头的命令条：导入字段。 */
-  readonly paletteActions: DesignerPanelActions<PrintDesignerContext>
+  /** 字段面板的命令条：导入字段。 */
+  readonly fieldActions: DesignerPanelActions<PrintDesignerContext>
   /** 状态栏左段：选中的对象。 */
   readonly selectionStatus: DesignerStatusItem
   /** 状态栏右段：打印客户端的连接状态，没给 printClient 时收起。 */
@@ -662,9 +666,9 @@ export class XhPrintDesigner extends XhReactiveElement {
   declare data: unknown
   /** 示例数据：给出时画布按它显示实际值，不给时字段显示 {path} 占位。 */
   declare sampleData: unknown
-  /** 可绑定的字段树：物料面板「字段」组与属性面板的字段选择器读它；导入字段时设计器换掉它并派发 fields-change。 */
+  /** 可绑定的字段树：字段面板与属性面板的字段选择器读它；导入字段时设计器换掉它并派发 fields-change。 */
   declare fields: readonly DataField[] | undefined
-  /** 字段由宿主管着、不许在设计器里导入：物料面板头没有导入字段钮，import-fields 命令不可用。attribute 为 fields-readonly。 */
+  /** 字段由宿主管着、不许在设计器里导入：字段面板没有导入字段钮，import-fields 命令不可用。attribute 为 fields-readonly。 */
   declare fieldsReadonly?: boolean
   /** 受限表达式引擎；缺省为 @xihan-ui/expression 的 createExpressionEngine()。 */
   declare expressionEngine: ExpressionEngine | undefined
@@ -766,8 +770,10 @@ export class XhPrintDesigner extends XhReactiveElement {
   #lastMode: PrintDesignerMode = 'design'
   #spacePan = false
   #regions: { readonly key: string, readonly regions: readonly DesignerFrameRegion[] } | undefined
-  /** 物料面板的内置分组（元素种类与字段），文案、模型或字段变了才重排；sourced 是上一次交给面板时物料来源那几组的内容。 */
-  #palette: { readonly key: string, readonly model: PrintDesignerModel, readonly fields: readonly DataField[] | undefined, readonly builtin: readonly DesignerPaletteGroup[], sourced?: string } | undefined
+  /** 物料面板的内置分组（元素种类），文案或模型变了才重排；sourced 是上一次交给面板时物料来源那几组的内容。 */
+  #palette: { readonly key: string, readonly model: PrintDesignerModel, readonly builtin: readonly DesignerPaletteGroup[], sourced?: string } | undefined
+  /** 交给字段面板的那一份：字段、文案与模型都没变就不重设。 */
+  #fieldPanel: { readonly fields: readonly DataField[] | undefined, readonly key: string, readonly model: PrintDesignerModel } | undefined
   /** 这一轮物料面板的分组，以及按条目 id 交给物料来源插入。 */
   #paletteView: DesignerPaletteView<PrintDesignerContext, PrintPaletteDrop> | undefined
   /** 物料来源的条目 id（含下级）：拖到画布上时据此交给来源。 */
@@ -1017,6 +1023,7 @@ export class XhPrintDesigner extends XhReactiveElement {
     }
     this.#syncLayout(layers)
     this.#syncPalette(layers, t)
+    this.#syncFields(layers, t)
     this.#syncFieldImport(layers, t)
     this.#syncIssues(layers, t)
     this.#syncProperties(layers, t)
@@ -1406,7 +1413,7 @@ export class XhPrintDesigner extends XhReactiveElement {
     }, { region: { icon: ListTreeIcon }, readonly: () => this.#readOnly || this.mode !== 'design' })
   }
 
-  /** 历史记录面板：列出撤销历史，选一步就跳过去；缺省停在右栏属性下面、缺省隐藏，面板头是清空历史。 */
+  /** 历史记录面板：列出撤销历史，选一步就跳过去；缺省停在右栏属性后面、缺省隐藏，操作钮是清空历史。 */
   #historyPanel(): DesignerPanel<PrintDesignerContext> {
     return createHistoryPanel<PrintDesignerContext>({
       snapshot: () => snapshotHistory(this.#editor.history),
@@ -1877,7 +1884,7 @@ export class XhPrintDesigner extends XhReactiveElement {
   }
 
   /**
-   * 外框的区：工具栏与画布带上区名（分隔条的无障碍名称）；物料、属性与问题画成卡片，面板头写标题与帮助，
+   * 外框的区：工具栏与画布带上区名（分隔条的无障碍名称）；物料、字段、属性与问题带标题与帮助，
    * 属性面板的副标题是当前编辑的对象。设置里关了工具栏或状态栏时不登记它们。扩展面板的区按扩展顺序排在后面。
    */
   #syncFrameRegions(layers: Layers, t: PrintDesignerTranslations): void {
@@ -1897,7 +1904,13 @@ export class XhPrintDesigner extends XhReactiveElement {
     const regions = preview
       ? DESIGNER_FRAME_REGIONS.filter(kept).map(region => ({ ...region, ...own[region.name] }))
       : [
-          ...DESIGNER_FRAME_REGIONS.filter(kept).map(region => ({ ...region, ...own[region.name] })),
+          ...DESIGNER_FRAME_REGIONS.filter(kept).flatMap((region): DesignerFrameRegion[] => {
+            const entry = { ...region, ...own[region.name] }
+            // 字段排在物料后面：两者都往纸上放东西，一个是空的元素，一个带着数据
+            return region.name === PRINT_DESIGNER_PANELS.palette
+              ? [entry, { ...region, name: PRINT_DESIGNER_PANELS.fields, title: t.fieldGroup, icon: DatabaseIcon, help: t.fieldsHelp }]
+              : [entry]
+          }),
           { name: PRINT_DESIGNER_PANELS.pages, position: 'overlay', anchor: 'end', label: t.pages, icon: FileIcon } satisfies DesignerFrameRegion,
           { name: PRINT_DESIGNER_PANELS.minimap, position: 'overlay', anchor: 'bottom-start', label: t.minimap, icon: MapIcon } satisfies DesignerFrameRegion,
           ...this.#model().list.flatMap(extension => (extension.panels ?? []).map(panel => panel.region)),
@@ -2255,6 +2268,8 @@ export class XhPrintDesigner extends XhReactiveElement {
     this.#fillMenu(menuContent, 'blank')
     const palette = createAuthoredElement(doc, 'xh-designer-palette', { 'slot': 'palette', 'data-part': 'palette', 'headless': true }) as XhDesignerPaletteElement
     palette.addEventListener('item-activate', this.#onPaletteActivate)
+    const fields = createAuthoredElement(doc, 'xh-designer-palette', { 'slot': PRINT_DESIGNER_PANELS.fields, 'data-part': 'fields', 'headless': true, 'searchable': true }) as XhDesignerPaletteElement
+    fields.addEventListener('item-activate', this.#onPaletteActivate)
     const issues = createAuthoredElement(doc, 'xh-designer-issues', { 'slot': 'issues', 'data-part': 'issues', 'headless': true }) as XhDesignerIssuesElement
     issues.addEventListener('issue-activate', this.#onIssueActivate)
     issues.addEventListener('issue-hover', this.#onIssueHover)
@@ -2267,10 +2282,10 @@ export class XhPrintDesigner extends XhReactiveElement {
     ruler.snap = (_axis, value) => this.#snapValue(value)
     ruler.addEventListener('guides-change', this.#onGuidesChange)
     const workspace = createAuthoredElement(doc, 'div', { 'data-part': 'workspace' }, [ruler, menu, preview])
-    // 问题列表带计数的严重程度开关放进它所在卡片的面板头
+    // 问题列表带计数的严重程度开关放进问题面板的操作钮
     const issueSummary = issues.summary
     issueSummary.slot = 'issues-actions'
-    const frame = createGeneratedElement(doc, 'xh-designer-frame', { 'data-part': 'frame' }, [menubar.element, toolbar, palette, workspace, pageStrip.element, properties, issues, issueSummary]) as XhDesignerFrameElement
+    const frame = createGeneratedElement(doc, 'xh-designer-frame', { 'data-part': 'frame' }, [menubar.element, toolbar, palette, fields, workspace, pageStrip.element, properties, issues, issueSummary]) as XhDesignerFrameElement
     frame.addEventListener('layout-change', this.#onLayoutChange)
     // 拖动工具开关了：工具栏「拖动」钮的按下状态跟着重画
     frame.addEventListener('canvas-tool-change', () => this.requestUpdate())
@@ -2296,10 +2311,10 @@ export class XhPrintDesigner extends XhReactiveElement {
     fieldImport.inference = { detectImages: true }
     fieldImport.offerSample = true
     fieldImport.addEventListener('fields-import', this.#onFieldsImport)
-    const paletteActions = createPanelActions<PrintDesignerContext>(doc, PRINT_DESIGNER_PANELS.palette)
+    const fieldActions = createPanelActions<PrintDesignerContext>(doc, PRINT_DESIGNER_PANELS.fields)
     const minimap = createGeneratedElement(doc, 'xh-designer-minimap', { 'data-part': 'minimap', 'slot': PRINT_DESIGNER_PANELS.minimap }) as XhDesignerMinimapElement
     minimap.addEventListener('navigate', this.#onMinimapNavigate)
-    frame.append(paletteActions.element, minimap)
+    frame.append(fieldActions.element, minimap)
     const jsonEditor = createGeneratedElement(doc, 'xh-designer-json-editor', { 'data-part': 'json-editor' }) as XhDesignerJsonEditorElement
     jsonEditor.addEventListener('json-apply', this.#onJsonApply)
     const tour = createGeneratedElement(doc, 'xh-designer-tour', { 'data-part': 'tour' }) as XhDesignerTourElement
@@ -2324,7 +2339,7 @@ export class XhPrintDesigner extends XhReactiveElement {
     this.addEventListener('copy', this.#onCopy)
     this.addEventListener('cut', this.#onCut)
     this.addEventListener('paste', this.#onPaste)
-    this.#layers = { frame, panelHost, menubar, palette, issues, properties, toolbar, commandBar, selectionBar, pageStrip, workspace, menu, ruler, menuContent, viewport, overlay, world, paper, grid, frames, elements, watermark, decorations, bandMenus, preview, settings, fieldImport, jsonEditor, tour, minimap, paletteActions, selectionStatus, clientStatus, zoomStatus }
+    this.#layers = { frame, panelHost, menubar, palette, fields, issues, properties, toolbar, commandBar, selectionBar, pageStrip, workspace, menu, ruler, menuContent, viewport, overlay, world, paper, grid, frames, elements, watermark, decorations, bandMenus, preview, settings, fieldImport, jsonEditor, tour, minimap, fieldActions, selectionStatus, clientStatus, zoomStatus }
     this.#regions = undefined
     panelHost.assign(this.#model().list, this.#context())
     return this.#layers
@@ -2826,17 +2841,16 @@ export class XhPrintDesigner extends XhReactiveElement {
   // —— 内部：物料面板与拖放 ——
 
   /**
-   * 物料面板：内置的元素分组与字段分组在前，文案、模型或字段变了才重排；各扩展的物料来源每轮现取，分组接在后面，
+   * 物料面板：内置的元素分组在前，文案或模型变了才重排；各扩展的物料来源每轮现取，分组接在后面，
    * 内容没变不重设，变了时记下物料来源的条目。
    */
   #syncPalette(layers: Layers, t: PrintDesignerTranslations): void {
     layers.palette.readonly = this.#readOnly
     const model = this.#model()
-    const key = JSON.stringify([t.categories, t.elements, t.fieldGroup])
-    const fields = this.fields
+    const key = JSON.stringify([t.categories, t.elements])
     let palette = this.#palette
-    if (key !== palette?.key || model !== palette.model || fields !== palette.fields) {
-      palette = { key, model, fields, builtin: this.#builtinPaletteGroups(model, t, fields) }
+    if (key !== palette?.key || model !== palette.model) {
+      palette = { key, model, builtin: this.#builtinPaletteGroups(model, t) }
       this.#palette = palette
     }
     const view = resolvePaletteSources(palette.builtin, model.paletteSources, this.#context())
@@ -2859,21 +2873,32 @@ export class XhPrintDesigner extends XhReactiveElement {
     this.#sourceItems = ids
   }
 
-  /** 内置的物料分组：元素种类按分组列出，有字段时再加一组字段。 */
-  #builtinPaletteGroups(model: PrintDesignerModel, t: PrintDesignerTranslations, fields: readonly DataField[] | undefined): DesignerPaletteGroup[] {
-    const groups = model.runtime.elements.groupByCategory()
-    const fieldItems = fieldPaletteNodes(fields ?? [], this.#fieldDefaults()).map(fieldItem)
-    return [
-      ...groups.map((group): DesignerPaletteGroup => ({
-        id: group.category,
-        label: categoryName(t, model, group.category),
-        items: group.prototypes.map((prototype) => {
-          const icon = elementIcon(model, prototype.type)
-          return { id: prototype.type, label: elementName(t, model, prototype.type), ...(icon === undefined ? {} : { icon }) }
-        }),
-      })),
-      ...(fieldItems.length === 0 ? [] : [{ id: FIELD_GROUP_ID, label: t.fieldGroup, items: fieldItems }]),
-    ]
+  /** 内置的物料分组：元素种类按分组列出。 */
+  #builtinPaletteGroups(model: PrintDesignerModel, t: PrintDesignerTranslations): DesignerPaletteGroup[] {
+    return model.runtime.elements.groupByCategory().map((group): DesignerPaletteGroup => ({
+      id: group.category,
+      label: categoryName(t, model, group.category),
+      items: group.prototypes.map((prototype) => {
+        const icon = elementIcon(model, prototype.type)
+        return { id: prototype.type, label: elementName(t, model, prototype.type), ...(icon === undefined ? {} : { icon }) }
+      }),
+    }))
+  }
+
+  /** 字段面板：宿主给的字段按树一行一个，没有字段时写明从哪里来；字段、文案与模型都没变就不重设。 */
+  #syncFields(layers: Layers, t: PrintDesignerTranslations): void {
+    layers.fields.readonly = this.#readOnly
+    const model = this.#model()
+    const translations = { title: t.fieldGroup, search: t.fieldsSearch, noMatches: t.fieldsNoMatches, empty: t.fieldsEmpty }
+    const key = JSON.stringify(translations)
+    const previous = this.#fieldPanel
+    // 三样都没变：不重画
+    if (previous !== undefined && previous.fields === this.fields && previous.key === key && previous.model === model)
+      return
+    this.#fieldPanel = { fields: this.fields, key, model }
+    layers.fields.translations = translations
+    const items = fieldPaletteNodes(this.fields ?? [], this.#fieldDefaults()).map(node => fieldItem(node, type => elementIcon(model, type)))
+    layers.fields.groups = [{ id: FIELD_GROUP_ID, label: t.fieldGroup, labelHidden: true, layout: 'list', items }]
   }
 
   /** 此刻能导入字段：设计态、不只读，宿主也没管着字段。 */
@@ -2881,7 +2906,7 @@ export class XhPrintDesigner extends XhReactiveElement {
     return !this.#readOnly && this.mode === 'design' && this.fieldsReadonly !== true
   }
 
-  /** 导入字段对话框跟着现有字段与扩展的字段来源走；能导入时物料面板头放一颗导入字段钮。 */
+  /** 导入字段对话框跟着现有字段与扩展的字段来源走；能导入时字段面板放一颗导入字段钮。 */
   #syncFieldImport(layers: Layers, t: PrintDesignerTranslations): void {
     const dialog = layers.fieldImport
     if (dialog.fields !== this.fields)
@@ -2891,7 +2916,7 @@ export class XhPrintDesigner extends XhReactiveElement {
       this.#fieldSources = { model, sources: model.list.flatMap(extension => extension.fieldSources ?? []) }
     if (dialog.sources !== this.#fieldSources.sources)
       dialog.sources = this.#fieldSources.sources
-    layers.paletteActions.update(this.#fieldImportAllowed() ? [DESIGNER_SHELL_COMMANDS.importFields] : [], model.commands, this.#context(), t.palette)
+    layers.fieldActions.update(this.#fieldImportAllowed() ? [DESIGNER_SHELL_COMMANDS.importFields] : [], model.commands, this.#context(), t.fieldGroup)
   }
 
   /** 导入字段对话框里按了「导入」：换上字段并派发 fields-change，带了样例的同样换上示例数据。 */

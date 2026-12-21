@@ -9,7 +9,7 @@ import type { ExtensionElementPrototype, PrintDocument, PrintElement } from '@xi
 import type { PrintDesignerTranslations } from '@xihan-print/runtime'
 import type { IconRecord } from '@xihan-ui/core'
 import type { Rect } from '@xihan-ui/designer-kit'
-import type { DesignerGesturePhase, DesignerTransformKind, XhDesignerFrameElement, XhDesignerTransformElement } from '@xihan-ui/designer-shell'
+import type { DesignerGesturePhase, DesignerTransformKind, XhDesignerFrameElement, XhDesignerPaletteElement, XhDesignerTransformElement } from '@xihan-ui/designer-shell'
 import type { TextMeasurer } from '@xihan-ui/viz'
 import type { PrintDesignerExtension, XhPrintDesigner } from '../src'
 import { behaviorProperties, createBuiltinElementPrototypes, createDocument, createElementRegistry, createPage, getPaperSize, layoutProperties, property } from '@xihan-print/core'
@@ -500,9 +500,11 @@ describe('<xh-print-designer>', () => {
     expect(designer.schema.pages[0]!.elements).toHaveLength(3)
   })
 
-  it('字段物料：按 fields 列出字段一组，点选按字段的种类与内容生成绑好字段的元素，放在视口中央', async () => {
-    const palette = designer.querySelector('xh-designer-palette')!
-    expect(palette.groups!.map(group => group.id)).not.toContain('fields')
+  it('字段面板：按 fields 列成一棵树，没有字段时写明从哪里来；点选按字段的种类与内容生成绑好字段的元素，放在视口中央', async () => {
+    const palette = designer.querySelector<XhDesignerPaletteElement>('xh-designer-palette[slot="fields"]')!
+    await palette.updateComplete
+    expect(palette.groups!.map(group => [group.id, group.items.length])).toEqual([['fields', 0]])
+    expect(palette.textContent).toContain('No fields yet. Import them from a JSON sample.')
     designer.fields = [
       { name: 'no', label: '单号', kind: 'value' },
       { name: 'customer', label: '客户', kind: 'object', children: [{ name: 'logo', label: '标志', kind: 'value', content: 'image' }] },
@@ -511,7 +513,8 @@ describe('<xh-print-designer>', () => {
     ]
     await designer.updateComplete
     const group = palette.groups!.at(-1)!
-    expect([group.id, group.label]).toEqual(['fields', 'Fields'])
+    expect([group.id, group.label, group.labelHidden, group.layout]).toEqual(['fields', 'Fields', true, 'list'])
+    expect(designer.querySelector('xh-designer-palette')!.groups!.map(item => item.id)).not.toContain('fields')
     const items = group.items as readonly { id: string, label: string, description?: string, payload?: unknown, children?: readonly { id: string, payload?: unknown }[] }[]
     expect(items.map(item => [item.id, item.label, item.description])).toEqual([['field:no', '单号', 'no'], ['field:customer', '客户', 'customer'], ['field:items', '明细', 'items'], ['field:trace', 'trace', undefined]])
     expect([items[1]!.payload, (items[1] as { browseOnly?: boolean }).browseOnly]).toEqual([undefined, true])
@@ -540,13 +543,13 @@ describe('<xh-print-designer>', () => {
     expect(designer.schema.pages[0]!.elements).toHaveLength(count + 5)
   })
 
-  it('字段物料拖到画布上在落点新建绑好字段的元素；只作浏览的条目拖不出', async () => {
+  it('字段拖到画布上在落点新建绑好字段的元素；只作浏览的条目拖不出', async () => {
     designer.fields = [
       { name: 'no', label: '单号', kind: 'value' },
       { name: 'items', kind: 'list', children: [{ name: 'qty', kind: 'value' }] },
     ]
     await designer.updateComplete
-    const palette = designer.querySelector('xh-designer-palette')!
+    const palette = designer.querySelector<XhDesignerPaletteElement>('xh-designer-palette[slot="fields"]')!
     await palette.updateComplete
     const row = (id: string): HTMLElement => palette.querySelector<HTMLElement>(`[data-scope="tree"][data-id="${id}"]`)!
     const pointer = (target: EventTarget, type: string, x: number, y: number): void => {
@@ -1232,7 +1235,7 @@ describe('<xh-print-designer>', () => {
     const frame = designer.querySelector('xh-designer-frame')!
     const element = frame.querySelector('section[slot="acme-stamps"]')!
     expect(element).not.toBeNull()
-    expect(frame.regions!.map(region => region.name)).toEqual(['menubar', 'toolbar', 'palette', 'canvas', 'properties', 'issues', 'status', 'pages', 'minimap', 'outline', 'history', 'acme-stamps'])
+    expect(frame.regions!.map(region => region.name)).toEqual(['menubar', 'toolbar', 'palette', 'fields', 'canvas', 'properties', 'issues', 'status', 'pages', 'minimap', 'outline', 'history', 'acme-stamps'])
     expect(frame.regions!.find(region => region.name === 'properties')!.title).toBe('Properties')
     designer.select({ elements: ['a'] })
     await designer.updateComplete
@@ -1262,7 +1265,7 @@ describe('<xh-print-designer>', () => {
     designer.extensions = []
     await designer.updateComplete
     expect([element.isConnected, destroyed]).toEqual([false, 1])
-    expect(frame.regions!.map(region => region.name)).toEqual(['menubar', 'toolbar', 'palette', 'canvas', 'properties', 'issues', 'status', 'pages', 'minimap', 'outline', 'history'])
+    expect(frame.regions!.map(region => region.name)).toEqual(['menubar', 'toolbar', 'palette', 'fields', 'canvas', 'properties', 'issues', 'status', 'pages', 'minimap', 'outline', 'history'])
   })
 
   it('选中表格后回车进入表格编辑态：点表头选中列，Esc 退出', async () => {

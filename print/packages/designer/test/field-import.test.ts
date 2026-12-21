@@ -45,7 +45,7 @@ afterEach(() => {
 })
 
 function importButton(): HTMLButtonElement | null {
-  const bar = designer.querySelector<HTMLElement>('[slot="palette-actions"]')
+  const bar = designer.querySelector<HTMLElement>('[slot="fields-actions"]')
   return bar === null || bar.hidden ? null : bar.querySelector<HTMLButtonElement>('button[value="import-fields"]')
 }
 
@@ -64,7 +64,7 @@ const imported: DataField[] = [
 ]
 
 describe('导入字段', () => {
-  it('物料面板头有导入字段钮，点了打开导入对话框；对话框拿到现有字段与四种内容', async () => {
+  it('字段面板有导入字段钮，点了打开导入对话框；对话框拿到现有字段与四种内容', async () => {
     designer.fields = [{ name: 'customer', kind: 'value' }]
     await designer.updateComplete
     const button = importButton()!
@@ -74,21 +74,21 @@ describe('导入字段', () => {
     expect([dialog().open, dialog().fields, dialog().contents, dialog().offerSample]).toEqual([true, designer.fields, ['text', 'image', 'barcode', 'qrcode'], true])
   })
 
-  it('导入后换上字段并派发 fields-change，物料面板的「字段」组跟着变；带了样例的换上示例数据并派发 sample-data-change', async () => {
+  it('导入后换上字段并派发 fields-change，字段面板跟着变；带了样例的换上示例数据并派发 sample-data-change', async () => {
     const seen: string[] = []
     designer.addEventListener('fields-change', event => seen.push(`fields:${(event as CustomEvent<{ fields: readonly DataField[] }>).detail.fields.length}`))
     designer.addEventListener('sample-data-change', event => seen.push(`sample:${JSON.stringify((event as CustomEvent<{ sampleData: unknown }>).detail.sampleData)}`))
     finish({ fields: imported })
     await designer.updateComplete
     expect([designer.fields, seen]).toEqual([imported, ['fields:2']])
-    const palette = designer.querySelector<HTMLElement & { groups?: readonly { id: string, items: readonly { label: string }[] }[] }>('xh-designer-palette')!
+    const palette = designer.querySelector<HTMLElement & { groups?: readonly { id: string, items: readonly { label: string }[] }[] }>('xh-designer-palette[slot="fields"]')!
     expect(palette.groups!.at(-1)!.items.map(item => item.label)).toEqual(['Order No.', 'photo'])
     finish({ fields: imported, sample: { no: 'SO-1', photo: 'a.png' } })
     await designer.updateComplete
     expect([designer.sampleData, seen.at(-1)]).toEqual([{ no: 'SO-1', photo: 'a.png' }, 'sample:{"no":"SO-1","photo":"a.png"}'])
   })
 
-  it('fields-readonly、只读或预览态时面板头没有导入字段钮，import-fields 命令不可用', async () => {
+  it('fields-readonly、只读或预览态时字段面板没有导入字段钮，import-fields 命令不可用', async () => {
     designer.commandLayout = { toolbar: [['import-fields']] }
     designer.setAttribute('fields-readonly', '')
     await designer.updateComplete

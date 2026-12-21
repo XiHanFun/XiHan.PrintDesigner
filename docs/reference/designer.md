@@ -14,8 +14,8 @@
 | --- | --- | --- | --- |
 | `data` | — | `unknown` | 预览分页用的数据。 |
 | `sampleData` | — | `unknown` | 示例数据：给出时画布按它显示实际值，不给时字段显示 {path} 占位。 |
-| `fields` | — | `readonly DataField[] \| undefined` | 可绑定的字段树：物料面板「字段」组与属性面板的字段选择器读它；导入字段时设计器换掉它并派发 fields-change。 |
-| `fieldsReadonly` | `fields-readonly` | `boolean` | 字段由宿主管着、不许在设计器里导入：物料面板头没有导入字段钮，import-fields 命令不可用。attribute 为 fields-readonly。 |
+| `fields` | — | `readonly DataField[] \| undefined` | 可绑定的字段树：字段面板与属性面板的字段选择器读它；导入字段时设计器换掉它并派发 fields-change。 |
+| `fieldsReadonly` | `fields-readonly` | `boolean` | 字段由宿主管着、不许在设计器里导入：字段面板没有导入字段钮，import-fields 命令不可用。attribute 为 fields-readonly。 |
 | `expressionEngine` | — | `ExpressionEngine \| undefined` | 受限表达式引擎；缺省为 @xihan-ui/expression 的 createExpressionEngine()。 |
 | `formatter` | — | `ValueFormatter \| undefined` | 值格式化器；缺省为 @xihan-ui/expression 的 formatValue。 |
 | `measurer` | — | `TextMeasurer \| undefined` | 文字度量器；缺省用所在文档的 Canvas 度量器。 |
@@ -186,12 +186,16 @@ schema-change 的种类：执行操作、撤销、重做，或宿主装载了新
 | `splitCell` | `string` |  |
 | `history` | `PrintHistoryTranslations` | 撤销历史里一步的说明。 |
 | `palette` | `string` | 物料面板的标题。 |
-| `fieldGroup` | `string` | 物料面板里按 fields 列出的字段那一组的名称。 |
+| `fieldGroup` | `string` | 字段面板的标题。 |
 | `properties` | `string` | 属性面板的标题。 |
 | `issues` | `string` | 问题列表的标题。 |
-| `paletteHelp` | `string` | 物料面板头里的帮助。 |
-| `propertiesHelp` | `string` | 属性面板头里的帮助。 |
-| `issuesHelp` | `string` | 问题列表面板头里的帮助。 |
+| `paletteHelp` | `string` | 物料面板的帮助。 |
+| `fieldsHelp` | `string` | 字段面板的帮助。 |
+| `fieldsSearch` | `string` | 字段面板搜索框的名字与占位文字。 |
+| `fieldsNoMatches` | `string` | 字段面板里搜不到时的说明。 |
+| `fieldsEmpty` | `string` | 还没有字段时字段面板里的说明。 |
+| `propertiesHelp` | `string` | 属性面板的帮助。 |
+| `issuesHelp` | `string` | 问题列表面板的帮助。 |
 | `settingsPrint` | `string` | 设置对话框里设计器自己那一页（打印方式与画布偏好）的名称。 |
 | `settingsShowGrid` | `string` |  |
 | `settingsShowGridHint` | `string` |  |
@@ -205,7 +209,7 @@ schema-change 的种类：执行操作、撤销、重做，或宿主装载了新
 | `settingsEdgeLinesHint` | `string` |  |
 | `settingsRulers` | `string` | 设置「打印」分区：标尺开关。 |
 | `settingsRulersHint` | `string` |  |
-| `tourSteps` | `Readonly<Record<PrintTourStepKey, PrintTourStepTranslations>>` | 新手引导里打印自己的几步：页眉页脚、页面模板、字段物料与打印。 |
+| `tourSteps` | `Readonly<Record<PrintTourStepKey, PrintTourStepTranslations>>` | 新手引导里打印自己的几步：页眉页脚、页面模板、字段面板与打印。 |
 | `helpNotes` | `readonly string[]` | 设置对话框「帮助」页的几段操作说明。 |
 | `shortcutNudge` | `string` | 快捷键表「通用」里方向键那一行：移动选中的元素，没有选中时平移画布。 |
 | `shortcutCancel` | `string` | 快捷键表「通用」里 Esc 那一行：取消拖动、退出表格编辑或取消选择。 |

@@ -92,17 +92,17 @@ describe('新手引导', () => {
     expect(tour(element).running).toBe(false)
   })
 
-  it('打印自己的几步排在通用步骤之后：插入菜单、页眉页脚、页面菜单、页面模板、字段物料与打印；startTour 与 start-tour 命令都能从头开始，预览态不开始', async () => {
+  it('打印自己的几步排在通用步骤之后：插入菜单、页眉页脚、页面菜单、页面模板、字段面板与打印；startTour 与 start-tour 命令都能从头开始，预览态不开始', async () => {
     const element = await mount(el => (el.autoTour = false))
     expect(tour(element).steps!.map(step => [step.id, step.target, step.order])).toEqual([
       ['print.insert', { menubar: 'insert' }, 100],
       ['print.bands', { selector: '[data-part="band-menu"][data-region="header"]' }, 110],
       ['print.page', { menubar: 'page' }, 120],
       ['print.pages', { panel: 'pages' }, 130],
-      ['print.fields', { panel: 'palette' }, 140],
+      ['print.fields', { panel: 'fields' }, 140],
       ['print.print', { command: 'print' }, 150],
     ])
-    expect(tour(element).steps!.map(step => step.title)).toEqual(['Insert menu', 'Header and footer', 'Page menu', 'Page templates', 'Field elements', 'Printing'])
+    expect(tour(element).steps!.map(step => step.title)).toEqual(['Insert menu', 'Header and footer', 'Page menu', 'Page templates', 'Fields', 'Printing'])
     expect(element.startTour()).toBe(true)
     tour(element).stop()
     element.commandLayout = { toolbar: [['start-tour']] }
