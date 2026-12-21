@@ -39,9 +39,6 @@ catalogs:
     '@xihan-ui/pointer':
       specifier: ^6.0.1
       version: 6.0.1
-    '@xihan-ui/styles':
-      specifier: ^6.0.1
-      version: 6.0.1
     '@xihan-ui/viz':
       specifier: ^6.0.1
       version: 6.0.1
@@ -66,9 +63,6 @@ catalogs:
     typescript:
       specifier: ^6.0.3
       version: 6.0.3
-    vite:
-      specifier: ^8.3.4
-      version: 8.3.4
     vitest:
       specifier: ^4.1.12
       version: 4.1.12
@@ -199,31 +193,6 @@ importers:
       jsdom:
         specifier: 'catalog:'
         version: 27.4.0
-
-  playground:
-    dependencies:
-      '@xihan-print/core':
-        specifier: workspace:^
-        version: link:../packages/core
-      '@xihan-print/designer':
-        specifier: workspace:^
-        version: link:../packages/designer
-      '@xihan-print/runtime':
-        specifier: workspace:^
-        version: link:../packages/runtime
-      '@xihan-ui/designer-shell':
-        specifier: 'catalog:'
-        version: 6.0.1
-      '@xihan-ui/styles':
-        specifier: 'catalog:'
-        version: 6.0.1
-      '@xihan-ui/web-components':
-        specifier: 'catalog:'
-        version: 6.0.1
-    devDependencies:
-      vite:
-        specifier: 'catalog:'
-        version: 8.3.4(@types/node@24.19.2)(yaml@2.9.1)
 
 packages:
 
@@ -1064,10 +1033,6 @@ packages:
 
   '@xihan-ui/position@6.0.1':
     resolution: {integrity: sha512-4RSlv9ySbnzf1R6DciA26iNlT4bKnto1GbhKWbfEAfynUCcVYlGNaCb21B/YIBdljwZpbCO//gdIxkPwvEM7Gw==}
-    engines: {node: '>=18'}
-
-  '@xihan-ui/styles@6.0.1':
-    resolution: {integrity: sha512-jdCUvweIQu5dA9J1+0Q0aRpsIfcWL/HdHoHA1zoJS63WnxeGO2a2gblHJZhl+bQC1WxR3pkjq/5M2RPpCQj7Cg==}
     engines: {node: '>=18'}
 
   '@xihan-ui/tokens@6.0.1':
@@ -3987,10 +3952,6 @@ snapshots:
   '@xihan-ui/position@6.0.1':
     dependencies:
       '@xihan-ui/core': 6.0.1
-
-  '@xihan-ui/styles@6.0.1':
-    dependencies:
-      '@xihan-ui/tokens': 6.0.1
 
   '@xihan-ui/tokens@6.0.1':
     dependencies:

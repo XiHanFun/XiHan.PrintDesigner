@@ -72,10 +72,13 @@ Dependencies run `designer → runtime → core`, and business pages only need `
 
 ## Local Development
 
-Requires Node.js 24+ and pnpm 11+. The development preview runs at `http://localhost:5191`.
+Requires Node.js 24+ and pnpm 11+. Build the packages first, then start the documentation site and preview the designer at `http://localhost:5173/preview`.
 
 ```bash
 cd print
+pnpm install
+pnpm build
+cd ../docs
 pnpm install
 pnpm dev
 ```

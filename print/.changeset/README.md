@@ -1,6 +1,6 @@
 # Changesets · 发布流程
 
-版本与发布由 [changesets](https://github.com/changesets/changesets) 驱动。三个公开包 `@xihan-print/core`、`@xihan-print/runtime`、`@xihan-print/designer` 经 `fixed` 组**锁步同版**，总是同一个版本号一起发；playground 是私有包，不发布、不计版。
+版本与发布由 [changesets](https://github.com/changesets/changesets) 驱动。三个公开包 `@xihan-print/core`、`@xihan-print/runtime`、`@xihan-print/designer` 经 `fixed` 组**锁步同版**，总是同一个版本号一起发。
 
 ## 写变更集
 
@@ -11,7 +11,7 @@ pnpm changeset
 ```
 
 - **要写**：公开 API、元素的属性 / 事件 / 方法 / 部件、模板结构、扩展点、样式外观、语言包文案、问题码的变化。
-- **不写**：CI、门禁、测试、文档站、playground、构建与发版脚本、README。判据是消费这三个包的人能不能感知到。
+- **不写**：CI、门禁、测试、文档站、构建与发版脚本、README。判据是消费这三个包的人能不能感知到。
 - **头部**：列受影响的包与级别。锁步组里列一个包也会带着三个一起升，按实际影响列。级别：公开面被删除或改名、旧模板读不进来为 `major`；新增能力、模板结构升版本但带自动迁移为 `minor`；修复与不改公开面的修正为 `patch`。
 - **正文**：中文，官方口径，写「改了什么、影响谁、要做什么」，开头标 **新增 / 调整 / 优化 / 修复 / 移除**；破坏性变更写清旧写法与新写法。正文原样进各包的 CHANGELOG。
 

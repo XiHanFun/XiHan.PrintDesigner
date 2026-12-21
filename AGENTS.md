@@ -57,11 +57,10 @@ Node.js 与 pnpm 的最低版本见 `print/package.json` 的 `engines`，其余�
 └─ print/                           # pnpm monorepo 根
    ├─ .changeset/                 # changesets 配置与待发布的变更集
    ├─ scripts/release/            # 发版脚本：VersionUpgrade、锁步与标签核对、产物契约、预发布版跟上 latest、冒烟（smoke/ 是冒烟用的宿主项目模板）
-   ├─ packages/
-   │  ├─ core/                    # @xihan-print/core：模型层，纯 TS，不碰 DOM
-   │  ├─ runtime/                 # @xihan-print/runtime：业务页面用的运行时元素
-   │  └─ designer/                # @xihan-print/designer：设计器元素
-   └─ playground/                 # @xihan-print/playground：开发预览页（private，不发布）
+   └─ packages/
+      ├─ core/                    # @xihan-print/core：模型层，纯 TS，不碰 DOM
+      ├─ runtime/                 # @xihan-print/runtime：业务页面用的运行时元素
+      └─ designer/                # @xihan-print/designer：设计器元素
 ```
 
 仓库根没有 package.json，库命令在 `print/` 执行，文档站命令在 `docs/` 执行；客户端命令在 `client/` 执行。
@@ -71,7 +70,7 @@ Node.js 与 pnpm 的最低版本见 `print/package.json` 的 `engines`，其余�
 | 任务 | 命令 |
 | --- | --- |
 | 安装 | `pnpm install --frozen-lockfile` |
-| 开发预览 | `pnpm dev`（http://localhost:5191） |
+| 开发预览 | 构建后在 `docs/` 跑 `pnpm dev`，打开 `/preview` |
 | 构建 | `pnpm build` |
 | 类型检查 | `pnpm typecheck` |
 | 单测 | `pnpm test` |
@@ -82,15 +81,7 @@ Node.js 与 pnpm 的最低版本见 `print/package.json` 的 `engines`，其余�
 
 `pnpm build` 按依赖拓扑依次构建 core、runtime、designer。runtime 与 designer 经包的 `exports` 读取上游 dist，改了上游先重建再验证下游。
 
-开发预览页在 `print/playground`，用 Vite 起在 5191 端口（strictPort），分「分页预览」「设计器」两个页签。分页预览用 `<xh-print-preview>` 显示三份示例模板的分页结果——送货单（表格跨页、重复表头、本页小计与合计、补空行、人民币大写、中文页码）、商品标签（EAN-13 条码与二维码）、内部通知（奇偶页眉、罗马数字页码、平铺水印、长文本跨页、字段里的 HTML 排成富文本跨页），可切换模板、缩放、调起浏览器打印、切换中文语言包 `printZhCN`；度量器用缺省的 Canvas 度量器。设计器页签用 `<xh-print-designer>` 打开同一份示例模板，可切换画布按示例数据显示，下方滚动显示设计器派发的事件。
-它直接引用 core、runtime 与 designer 的源码，改了源码即时生效，不必先 `pnpm build`；`@xihan-ui/*` 用 npm 上的正式包（版本见 `print/pnpm-workspace.yaml` 的 catalog）：
-
-```bash
-# XiHan.PrintDesigner/print
-pnpm dev
-```
-
-这是开发预览，不是产品：页面只用 UI 的令牌、皮肤与元素，不另写一套样式，也不进任何发布物。
+界面改动在文档站的整页预览里看：先在 `print/` 构建（只改了一个包就只构建它，如 `pnpm --filter @xihan-print/designer build`），再在 `docs/` 跑 `pnpm dev`，打开 `/preview`。根仓 `.claude/launch.json` 登记为 `xihan-docs-print`，地址是 http://localhost:5185/preview。文档站经 `link:` 读各包的 dist，改了源码要重新构建才看得到。
 
 ## 文档站（`docs/`）
 
