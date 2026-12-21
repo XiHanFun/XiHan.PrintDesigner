@@ -1,5 +1,11 @@
 # @xihan-print/runtime
 
+## 1.2.1
+
+### Patch Changes
+
+- @xihan-print/core@1.2.1
+
 ## 1.2.0
 
 ### Minor Changes
