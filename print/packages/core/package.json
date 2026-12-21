@@ -50,11 +50,11 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "@xihan-ui/core": "^6.0.1",
-    "@xihan-ui/designer-kit": "^6.0.1",
-    "@xihan-ui/expression": "^6.0.1",
-    "@xihan-ui/headless": "^6.0.1",
-    "@xihan-ui/viz": "^6.0.1"
+    "@xihan-ui/core": "^6.3.0",
+    "@xihan-ui/designer-kit": "^6.3.0",
+    "@xihan-ui/expression": "^6.3.0",
+    "@xihan-ui/headless": "^6.3.0",
+    "@xihan-ui/viz": "^6.3.0"
   },
   "devDependencies": {
     "@xihan-ui/core": "catalog:",
