@@ -143,6 +143,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: '끄는 동안 다른 요소, 여백, 영역 경계, 안내선에 스냅하고 정렬선을 표시합니다.',
   settingsShowMargins: '여백선 표시',
   settingsShowMarginsHint: '페이지 여백 안쪽 범위를 테두리로 표시합니다.',
+  settingsEdgeLines: '위치 점선',
+  settingsEdgeLinesHint: '요소를 선택하거나 옮기거나 크기를 바꿀 때 네 변을 따라 캔버스 전체를 가로지르는 점선을 그리고 위치를 표시합니다.',
   settingsRulers: '눈금자',
   settingsRulersHint: '캔버스 위쪽과 왼쪽에 밀리미터 눈금자를 표시합니다.',
   tourSteps: {

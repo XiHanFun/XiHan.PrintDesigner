@@ -140,6 +140,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: 'ドラッグ中にほかの要素、余白、領域の境界、ガイドにスナップし、整列線を表示します。',
   settingsShowMargins: '余白線を表示',
   settingsShowMarginsHint: 'ページの余白の内側を枠で示します。',
+  settingsEdgeLines: '位置の破線',
+  settingsEdgeLinesHint: '要素の選択中、移動中、サイズ変更中に、四辺に沿ってキャンバス全体を貫く破線を引き、位置を示します。',
   settingsRulers: 'ルーラー',
   settingsRulersHint: 'キャンバスの上と左にミリメートル単位のルーラーを表示します。',
   tourSteps: {

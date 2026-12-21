@@ -3,7 +3,7 @@
  * Licensed under the MIT License. See LICENSE in the project root for license information.
  */
 
-// 设计器自己的设置分区。「打印」页：打印方式（给了 printClient 才有）与画布偏好（显示网格、网格间距、吸附对齐、显示边距线）；
+// 设计器自己的设置分区。「打印」页：打印方式（给了 printClient 才有）与画布偏好（显示网格、网格间距、吸附对齐、显示边距线、位置虚线、标尺）；
 // 「本地客户端」页：连接状态（给了 printClient 才有这一页）。值的键是 <分区 id>.<条目 id>，设计器与扩展从上下文的 settings 读。
 
 import type { PrintDesignerTranslations } from '@xihan-print/runtime'
@@ -25,6 +25,7 @@ export const PRINT_SETTING_KEYS = {
   gridSize: 'print.gridSize',
   snap: 'print.snap',
   showMargins: 'print.showMargins',
+  edgeLines: 'print.edgeLines',
   rulers: 'print.rulers',
 } as const
 
@@ -54,7 +55,7 @@ export interface PrintSettingsSectionOptions {
 
 const VIAS: readonly PrintVia[] = ['client', 'browser']
 
-/** 「打印」分区：打印方式缺省经本地客户端；网格间距缺省 1 mm，吸附对齐、边距线与标尺缺省打开，网格缺省不显示。 */
+/** 「打印」分区：打印方式缺省经本地客户端；网格间距缺省 1 mm，吸附对齐、边距线、位置虚线与标尺缺省打开，网格缺省不显示。 */
 export function printSettingsSection(t: PrintDesignerTranslations, options: PrintSettingsSectionOptions = {}): DesignerSettingsSection {
   const via: DesignerSettingItem[] = options.client === true
     ? [{
@@ -75,6 +76,7 @@ export function printSettingsSection(t: PrintDesignerTranslations, options: Prin
       { path: ['gridSize'], label: t.settingsGridSize, control: { kind: 'number', min: 0, step: 0.5, unit: 'mm' }, default: 1, meta: { description: t.settingsGridSizeHint } },
       { path: ['snap'], label: t.settingsSnap, control: { kind: 'boolean' }, default: true, meta: { description: t.settingsSnapHint } },
       { path: ['showMargins'], label: t.settingsShowMargins, control: { kind: 'boolean' }, default: true, meta: { description: t.settingsShowMarginsHint } },
+      { path: ['edgeLines'], label: t.settingsEdgeLines, control: { kind: 'boolean' }, default: true, meta: { description: t.settingsEdgeLinesHint } },
       { path: ['rulers'], label: t.settingsRulers, control: { kind: 'boolean' }, default: true, meta: { description: t.settingsRulersHint } },
     ],
   }

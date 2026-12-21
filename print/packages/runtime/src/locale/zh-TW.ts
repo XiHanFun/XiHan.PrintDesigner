@@ -140,6 +140,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: '拖曳時貼齊其他元件、頁邊距、區域邊界與參考線，並顯示對齊線。',
   settingsShowMargins: '顯示邊距線',
   settingsShowMarginsHint: '在頁面上框出頁邊距以內的範圍。',
+  settingsEdgeLines: '位置虛線',
+  settingsEdgeLinesHint: '選取、拖曳與調整大小時，沿元件四邊畫出貫穿整個畫布的虛線，並標出它的位置。',
   settingsRulers: '尺規',
   settingsRulersHint: '在畫布上邊與左邊顯示毫米尺規。',
   tourSteps: {

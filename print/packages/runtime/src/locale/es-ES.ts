@@ -151,6 +151,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: 'Al arrastrar, se ajusta a otros elementos, los márgenes, los bordes de las regiones y las guías, y muestra líneas de alineación.',
   settingsShowMargins: 'Mostrar márgenes',
   settingsShowMarginsHint: 'Enmarca el área dentro de los márgenes de la página.',
+  settingsEdgeLines: 'Líneas de posición',
+  settingsEdgeLinesHint: 'Al seleccionar, mover o cambiar de tamaño un elemento, traza líneas discontinuas por sus cuatro bordes a lo largo de todo el lienzo e indica su posición.',
   settingsRulers: 'Reglas',
   settingsRulersHint: 'Muestra las reglas en milímetros arriba y a la izquierda del lienzo.',
   tourSteps: {

@@ -163,6 +163,9 @@ export interface PrintDesignerTranslations {
   readonly settingsSnapHint: string
   readonly settingsShowMargins: string
   readonly settingsShowMarginsHint: string
+  /** 设置「打印」分区：选中时沿元素四边画贯穿画布的虚线。 */
+  readonly settingsEdgeLines: string
+  readonly settingsEdgeLinesHint: string
   /** 设置「打印」分区：标尺开关。 */
   readonly settingsRulers: string
   readonly settingsRulersHint: string

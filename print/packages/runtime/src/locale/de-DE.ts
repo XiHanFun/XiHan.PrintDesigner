@@ -140,6 +140,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: 'Beim Ziehen an anderen Elementen, den Seitenrändern, Bereichsgrenzen und Hilfslinien einrasten und Ausrichtungslinien anzeigen.',
   settingsShowMargins: 'Ränder anzeigen',
   settingsShowMarginsHint: 'Den Bereich innerhalb der Seitenränder umranden.',
+  settingsEdgeLines: 'Positionslinien',
+  settingsEdgeLinesHint: 'Beim Auswählen, Verschieben und Ändern der Größe gestrichelte Linien entlang der vier Kanten über die ganze Zeichenfläche ziehen und die Position anzeigen.',
   settingsRulers: 'Lineale',
   settingsRulersHint: 'Millimeterlineale oben und links an der Arbeitsfläche anzeigen.',
   tourSteps: {

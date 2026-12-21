@@ -449,6 +449,8 @@ export const PRINT_DESIGNER_EN_US: PrintDesignerLocale = {
   settingsSnapHint: 'While dragging, snap to other elements, the margins, region edges and guides, and show alignment lines.',
   settingsShowMargins: 'Show margins',
   settingsShowMarginsHint: 'Outline the area inside the page margins.',
+  settingsEdgeLines: 'Position lines',
+  settingsEdgeLinesHint: 'While an element is selected, moved or resized, draw dashed lines along its four edges across the whole canvas, labelled with its position.',
   settingsRulers: 'Rulers',
   settingsRulersHint: 'Show the millimeter rulers along the top and left of the canvas.',
   tourSteps: {

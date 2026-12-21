@@ -201,6 +201,8 @@ schema-change 的种类：执行操作、撤销、重做，或宿主装载了新
 | `settingsSnapHint` | `string` |  |
 | `settingsShowMargins` | `string` |  |
 | `settingsShowMarginsHint` | `string` |  |
+| `settingsEdgeLines` | `string` | 设置「打印」分区：选中时沿元素四边画贯穿画布的虚线。 |
+| `settingsEdgeLinesHint` | `string` |  |
 | `settingsRulers` | `string` | 设置「打印」分区：标尺开关。 |
 | `settingsRulersHint` | `string` |  |
 | `tourSteps` | `Readonly<Record<PrintTourStepKey, PrintTourStepTranslations>>` | 新手引导里打印自己的几步：页眉页脚、页面模板、字段物料与打印。 |
@@ -388,7 +390,7 @@ declare function createPrintEditor(options: PrintEditorOptions): PrintEditor
 | `printClientSettingsSection` | 函数 | 「本地客户端」分区：一条连接状态，按 PRINT_CLIENT_STATUS_CONTROL 铺。 |
 | `PrintClientSettingsSectionOptions` | 接口 | printClientSettingsSection 的选项。 |
 | `PrintClientStatusControl` | 接口 | 连接状态那一条的编辑方式：带着「下载客户端」链接的地址。 |
-| `printSettingsSection` | 函数 | 「打印」分区：打印方式缺省经本地客户端；网格间距缺省 1 mm，吸附对齐、边距线与标尺缺省打开，网格缺省不显示。 |
+| `printSettingsSection` | 函数 | 「打印」分区：打印方式缺省经本地客户端；网格间距缺省 1 mm，吸附对齐、边距线、位置虚线与标尺缺省打开，网格缺省不显示。 |
 | `PrintSettingsSectionOptions` | 接口 | printSettingsSection 的选项。 |
 | `PrintVia` | 类型 | 打印方式：经本地打印客户端，或浏览器的打印对话框。 |
 

@@ -77,12 +77,12 @@ function toolbarButton(designer: XhPrintDesigner, value: string): HTMLButtonElem
 }
 
 describe('设置', () => {
-  it('openSettings 打开设置对话框：基础、语言、布局、工具栏在前，打印在后，打印分区列出网格、吸附、边距线与标尺；没给 printClient 时没有打印方式', async () => {
+  it('openSettings 打开设置对话框：基础、语言、布局、工具栏在前，打印在后，打印分区列出网格、吸附、边距线、位置虚线与标尺；没给 printClient 时没有打印方式', async () => {
     const designer = await mount()
     designer.openSettings(PRINT_SETTINGS_SECTION)
     await settle(designer)
     expect(pages()).toEqual(['general', 'language', 'layout', 'toolbar', 'print', 'help', 'shortcuts', 'about'])
-    expect(Object.values(PRINT_SETTING_KEYS).map(key => row(key) !== null)).toEqual([false, true, true, true, true, true])
+    expect(Object.values(PRINT_SETTING_KEYS).map(key => row(key) !== null)).toEqual([false, true, true, true, true, true, true])
     expect(row('general.theme')).not.toBeNull()
     expect([PRINT_SETTINGS_SECTION, Object.values(PRINT_SETTING_KEYS).every(key => key.startsWith(`${PRINT_SETTINGS_SECTION}.`))]).toEqual(['print', true])
   })
@@ -95,6 +95,15 @@ describe('设置', () => {
     await settle(designer)
     expect(pages()).toEqual(['language', 'print', 'help', 'shortcuts', 'about'])
     expect(row('print.snap')!.querySelector('xh-field')!.hasAttribute('read-only')).toBe(true)
+  })
+
+  it('位置虚线缺省有选中就画，设置里关掉就不画', async () => {
+    const designer = await mount()
+    const overlay = designer.querySelector('xh-designer-transform')!
+    expect(overlay.edgeLines).toBe('selection')
+    designer.settings = { [PRINT_SETTING_KEYS.edgeLines]: false }
+    await settle(designer)
+    expect(overlay.edgeLines).toBe('none')
   })
 
   it('在对话框里关掉边距线：settings 换成新的一份、派发 settings-change，边距线收起；赋回 settings 显示', async () => {

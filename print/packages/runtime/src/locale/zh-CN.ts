@@ -140,6 +140,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: '拖动时吸附其它元素、页边距、区边界与参考线，并显示对齐线。',
   settingsShowMargins: '显示边距线',
   settingsShowMarginsHint: '在页面上框出页边距以内的范围。',
+  settingsEdgeLines: '位置虚线',
+  settingsEdgeLinesHint: '选中、拖动与改大小时，沿元素四边画贯穿整个画布的虚线，并标出它的位置。',
   settingsRulers: '标尺',
   settingsRulersHint: '在画布上边与左边显示毫米标尺。',
   tourSteps: {

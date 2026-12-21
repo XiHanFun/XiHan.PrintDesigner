@@ -143,6 +143,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: 'Ao arrastar, encaixa em outros elementos, nas margens, nas bordas das regiões e nas guias, e mostra linhas de alinhamento.',
   settingsShowMargins: 'Mostrar margens',
   settingsShowMarginsHint: 'Contorna a área dentro das margens da página.',
+  settingsEdgeLines: 'Linhas de posição',
+  settingsEdgeLinesHint: 'Ao selecionar, mover ou redimensionar um elemento, traça linhas tracejadas pelas quatro bordas em toda a área de desenho e mostra a posição.',
   settingsRulers: 'Réguas',
   settingsRulersHint: 'Mostra as réguas em milímetros acima e à esquerda da área de desenho.',
   tourSteps: {

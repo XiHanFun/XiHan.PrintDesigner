@@ -3349,6 +3349,7 @@ export class XhPrintDesigner extends XhReactiveElement {
 
   #syncOverlay(layers: Layers): void {
     layers.overlay.readonly = this.#readOnly
+    layers.overlay.edgeLines = this.#resolvedSettings[PRINT_SETTING_KEYS.edgeLines] === false ? 'none' : 'selection'
     layers.overlay.items = this.#overlayItems()
     this.#syncHover(layers)
   }

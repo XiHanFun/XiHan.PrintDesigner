@@ -148,6 +148,8 @@ const designer: PrintDesignerLocale = {
   settingsSnapHint: 'Pendant le glisser, aimante aux autres éléments, aux marges, aux bords des zones et aux repères, et affiche les lignes d’alignement.',
   settingsShowMargins: 'Afficher les marges',
   settingsShowMarginsHint: 'Encadre la zone à l’intérieur des marges de la page.',
+  settingsEdgeLines: 'Lignes de position',
+  settingsEdgeLinesHint: 'Quand un élément est sélectionné, déplacé ou redimensionné, trace des lignes pointillées le long de ses quatre bords sur toute la zone de travail et indique sa position.',
   settingsRulers: 'Règles',
   settingsRulersHint: 'Affiche les règles en millimètres en haut et à gauche du canevas.',
   tourSteps: {
