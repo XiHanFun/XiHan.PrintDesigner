@@ -13,7 +13,7 @@ import { createDocument, createElementRegistry, createPage } from '@xihan-print/
 import { DEFAULT_PRINT_DESIGNER_TRANSLATIONS } from '@xihan-print/runtime'
 import { DesignerExtensionError } from '@xihan-ui/designer-kit'
 import { DESIGNER_TOUR_DONE_KEY } from '@xihan-ui/designer-shell'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { definePrintDesigner, PRINT_VERSION } from '../src'
 
 const registry = createElementRegistry()
@@ -34,6 +34,7 @@ let designer: XhPrintDesigner | undefined
 afterEach(() => {
   designer?.remove()
   designer = undefined
+  vi.unstubAllGlobals()
 })
 
 async function mount(setup: (element: XhPrintDesigner) => void = () => {}): Promise<XhPrintDesigner> {
@@ -49,11 +50,45 @@ async function mount(setup: (element: XhPrintDesigner) => void = () => {}): Prom
   return element
 }
 
-/** 给画布一个尺寸（jsdom 没有布局），再刷新一轮：像设计器从藏着到显示出来。 */
-async function show(element: XhPrintDesigner): Promise<void> {
+/** 给画布一个尺寸（jsdom 没有布局）。 */
+function placeCanvas(element: XhPrintDesigner): void {
   const viewport = element.querySelector<HTMLElement>('[data-part="viewport"]')!
   Object.defineProperty(viewport, 'clientWidth', { configurable: true, value: 800 })
   Object.defineProperty(viewport, 'clientHeight', { configurable: true, value: 600 })
+}
+
+/** 假的 ResizeObserver：用例调 resize(target) 时，通知观察着 target 的那几个。 */
+function stubResizeObserver(): (target: Element) => void {
+  const observers: { readonly targets: Set<Element>, readonly notify: () => void }[] = []
+  vi.stubGlobal('ResizeObserver', class {
+    readonly #targets = new Set<Element>()
+    constructor(callback: ResizeObserverCallback) {
+      observers.push({ targets: this.#targets, notify: () => callback([], this as unknown as ResizeObserver) })
+    }
+
+    observe(target: Element): void {
+      this.#targets.add(target)
+    }
+
+    unobserve(target: Element): void {
+      this.#targets.delete(target)
+    }
+
+    disconnect(): void {
+      this.#targets.clear()
+    }
+  })
+  return target => observers.filter(observer => observer.targets.has(target)).forEach(observer => observer.notify())
+}
+
+/** 等到下一帧。 */
+function nextFrame(): Promise<void> {
+  return new Promise(resolve => window.requestAnimationFrame(() => resolve()))
+}
+
+/** 画布有了尺寸，再刷新一轮：像设计器从藏着到显示出来。 */
+async function show(element: XhPrintDesigner): Promise<void> {
+  placeCanvas(element)
   element.requestUpdate()
   await element.updateComplete
   await element.updateComplete
@@ -78,6 +113,30 @@ describe('新手引导', () => {
     tour(element).stop()
     tour(element).dispatchEvent(new CustomEvent('tour-end', { detail: { reason: 'skip', step: 0 }, bubbles: true }))
     expect([keys, element.settings?.[DESIGNER_TOUR_DONE_KEY]]).toEqual([[DESIGNER_TOUR_DONE_KEY], true])
+  })
+
+  it('画布的尺寸变化告知设计器显示出来了：等这一轮通知派发完，下一帧开始，不用先操作', async () => {
+    const resize = stubResizeObserver()
+    const element = await mount()
+    placeCanvas(element)
+    resize(element.querySelector('[data-part="viewport"]')!)
+    await element.updateComplete
+    await element.updateComplete
+    expect(tour(element).running).toBe(false)
+    await nextFrame()
+    await element.updateComplete
+    expect(tour(element).running).toBe(true)
+    tour(element).stop()
+  })
+
+  it('画布有尺寸之前宿主已经用 startTour() 开始：接着走，不从头再来', async () => {
+    const element = await mount()
+    expect(element.startTour()).toBe(true)
+    const steps = tour(element).querySelector<HTMLElement & { value?: number }>('xh-tour')!
+    steps.dispatchEvent(new CustomEvent('value-change', { detail: { value: 1 } }))
+    await show(element)
+    expect([tour(element).running, steps.value]).toEqual([true, 1])
+    tour(element).stop()
   })
 
   it('设置里记过 help.tourDone 时不再自动开始', async () => {

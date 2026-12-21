@@ -1066,7 +1066,10 @@ export class XhPrintDesigner extends XhReactiveElement {
     this.#syncOverlay(layers)
   }
 
-  /** 第一次在设计态铺好、画布有了尺寸之后，看要不要自动开始新手引导；每个元素只看一次，画布没有尺寸（还藏着）时等下一次，同一页里别的引导开着时不开始。 */
+  /**
+   * 第一次在设计态铺好、画布有了尺寸之后，看要不要自动开始新手引导；每次重画之后、画布尺寸变化的下一帧调用，每个元素只看一次，
+   * 画布没有尺寸（还藏着）时等下一次。引导已经开着、或同一页里别的引导开着时不开始。
+   */
   #checkTour(): void {
     if (this.#tourChecked || this.mode !== 'design' || !this.#size())
       return
@@ -1074,8 +1077,9 @@ export class XhPrintDesigner extends XhReactiveElement {
     if (this.autoTour === false || tourDoneOf(this.settings))
       return
     void this.updateComplete.then(() => {
-      if (this.isConnected && this.mode === 'design' && this.autoTour !== false && !tourDoneOf(this.settings))
-        this.#layers?.tour.start()
+      const tour = this.#layers?.tour
+      if (tour && !tour.running && this.isConnected && this.mode === 'design' && this.autoTour !== false && !tourDoneOf(this.settings))
+        tour.start()
     })
   }
 
@@ -2086,7 +2090,9 @@ export class XhPrintDesigner extends XhReactiveElement {
   }
 
   #onResize(): void {
-    this.#checkTour()
+    // 还没看过要不要开始引导：等这一轮 ResizeObserver 派发完，下一帧再看
+    if (!this.#tourChecked)
+      requestAnimationFrame(() => this.#checkTour())
     if (this.#layers)
       this.#layers.minimap.canvasSize = this.#size()
     if (this.#placeIfPending())
