@@ -26,6 +26,7 @@ description: 修改 XiHan.PrintDesigner 文档站（docs/，print.docs.xihanfun.
 ## 站点配置
 
 - 导航、侧栏、`PrintDemo` 等站点自己的东西在 `docs/.vitepress/`；主题已提供的样式不复制、不改写。
+- 整页预览 `preview.md`（`/preview`）写 `layout: false`，用 `<PrintDemo name="preview" page />` 让 `examples/demos/preview.ts` 里的设计器铺满窗口；导航「预览」与首页按钮都用 `target: _blank` 在新标签页打开它。
 - 机读资产由主题的 `llms` 配置生成：`llms.txt`、`llms-full.txt`，以及 `bundles` 里的 `llms-guide.txt`、`llms-reference.txt`；每页另有同路径的 `.md`。新增顶层目录时把它加进 `llms.sections`；`transform` 把 `<<<` 片段内联、去掉 `<PrintDemo>`。
 - 站点地址 `https://print.docs.xihanfun.com`：`docs/public/CNAME`、`docs/public/.nojekyll` 与 `.github/workflows/deploy-docs.yml` 是站点契约，不因清理而删；主题配置的 `llms.site` 与 `docs/package.json` 的 `homepage` 写同一个地址。部署只在发版后进行（当前版本有标签、main 上的包与标签一致、这个版本已在 npm 上），平时改文档不会立刻上线。
 - 跨站链接写完整地址（如 `https://ui.docs.xihanfun.com`）；站内死链会让构建失败。

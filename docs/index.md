@@ -19,6 +19,11 @@ hero:
       text: 介绍
       link: /introduction
 
+    - theme: alt
+      text: 预览
+      link: /preview
+      target: _blank
+
 features:
   - title: 框架无关
     icon: 🧩

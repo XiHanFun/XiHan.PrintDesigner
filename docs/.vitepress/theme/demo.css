@@ -93,3 +93,32 @@
   outline: 2px solid var(--xh-ring-focus);
   outline-offset: 2px;
 }
+
+/* 整页预览：舞台不留边框与留白，设计器铺满窗口 */
+.print-demo--page {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.print-demo--page .print-demo__stage {
+  block-size: 100dvh;
+}
+
+.print-demo--page xh-print-designer {
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+/* 设计器的脚本载入之前，窗口正中的提示 */
+.print-demo__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  color: var(--xh-fg-muted);
+  font-size: var(--xh-font-size-sm);
+}

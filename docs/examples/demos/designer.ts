@@ -36,6 +36,8 @@ const fields: DataField[] = [
 ]
 // #endregion fields
 
+export { fields }
+
 export function mount(host: HTMLElement): () => void {
   // #region render
   const designer = document.createElement('xh-print-designer')

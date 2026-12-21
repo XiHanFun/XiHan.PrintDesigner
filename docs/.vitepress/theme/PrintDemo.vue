@@ -7,7 +7,7 @@
 // 示例舞台：在浏览器里载入 examples/demos/<name>.ts 或 <name>.vue。.ts 示例导出 mount，挂到舞台上，卸载时调用它返回的清理函数；
 // .vue 示例是一个组件，直接渲染在舞台里。
 // 舞台里的预览元素按第一张输出页定高度，整页都看得到：示例没有自己设 zoom 时，缩放取适合舞台宽度（不放大）。
-// 写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底。
+// 写了 fullscreen 的示例可以全屏，全屏时舞台里的设计器长到屏幕底；写了 page 的示例铺满窗口，用在整页预览。
 
 import type { Component } from 'vue'
 import { XhFullscreen } from '@xihanfun/vitepress-theme'
@@ -20,12 +20,13 @@ interface DemoModule {
 
 type PreviewElement = HTMLElement & { zoom?: number, readonly updateComplete?: Promise<unknown> }
 
-const props = defineProps<{ name: string, fullscreen?: boolean }>()
+const props = defineProps<{ name: string, fullscreen?: boolean, page?: boolean }>()
 
 const demos = import.meta.glob<DemoModule>('../../examples/demos/*.{ts,vue}')
 const stage = ref<HTMLElement>()
 const component = shallowRef<Component>()
 const missing = ref(false)
+const loading = ref(true)
 let dispose: (() => void) | undefined
 let unmounted = false
 let observer: ResizeObserver | undefined
@@ -91,6 +92,7 @@ onMounted(async () => {
     return
   }
   const demo = await load()
+  loading.value = false
   if (unmounted)
     return
   if (props.fullscreen && stage.value !== undefined)
@@ -117,7 +119,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="print-demo">
+  <div class="print-demo" :class="{ 'print-demo--page': props.page }">
+    <p v-if="props.page && loading && !missing" class="print-demo__loading">
+      正在载入设计器…
+    </p>
     <p v-if="missing" class="print-demo__missing">
       找不到示例 {{ props.name }}
     </p>
