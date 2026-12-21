@@ -1,57 +1,57 @@
 {
-  "version": "1.2.0",
-  "notes": "面板改成选项卡，排版更紧凑，选中与拖动时有贯穿画布的位置虚线；打印客户端开始支持 macOS 与 Linux。\n\n> [!WARNING]\n> **升级须知**\n> - `@xihan-ui/*` 的 peer 范围改为 `^6.3.0`，宿主要把 XiHan.UI 一起升到 6.3.0 及以上\n> - 存下的面板布局照样读入，但左右两栏不再能单独收起某一块，同一栏里各面板的高度不再起作用\n\n- **新增** 位置虚线：选中、拖动与改大小时沿元素四边贯穿画布，左、上两条标出坐标，可在设置里关掉（见[画布操作](https://print.docs.xihanfun.com/guide/designer#画布操作)）\n- **新增** 「字段」选项卡：字段从物料面板里拆出来，按字段树一行一个，「导入字段」也在这一页（见[字段](https://print.docs.xihanfun.com/guide/designer#字段)）\n- **新增** 打印客户端：支持 macOS 与 Linux，Windows 另有自带 WebView2 运行时的离线安装包（见[安装](https://print.docs.xihanfun.com/guide/client#安装)）\n- **新增** 打印客户端：主窗口，查看打印机与授权过的网站，改设置，导出诊断包\n- **新增** 打印客户端：可以改本机端口、设访问密钥（见[安全模型](https://print.docs.xihanfun.com/guide/client#安全模型)）\n- **新增** 打印客户端：支持奇偶页、纸张、方向、缩放与纸盒，以及打印现成的 PDF（见[在页面里连接](https://print.docs.xihanfun.com/guide/client#在页面里连接)）\n- **调整** 设计器左、右、下三栏各一个面板，内容用选项卡翻页，选项卡可以拖到别的栏、调先后或浮出（见[面板布局](https://print.docs.xihanfun.com/guide/designer#面板布局)）\n- **调整** 属性面板排得更紧：标题排在控件左边，数字、开关与颜色两条并排；位置与宽高各占一行，边框并成两行，表格的单元格样式各成一组\n\n文档：https://print.docs.xihanfun.com\n",
+  "version": "1.2.1",
+  "notes": "- **修复** 设计器显示出来之前用 `startTour()` 开始的新手引导，显示出来后从头重来（见[新手引导](https://print.docs.xihanfun.com/guide/designer#新手引导)）\n- **修复** 设计器从藏着到显示出来、自动开始新手引导时，页面报 `ResizeObserver loop` 错误\n\n文档：https://print.docs.xihanfun.com\n",
   "assets": [
     {
       "os": "windows",
       "arch": "arm64",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-arm64-setup.exe",
-      "sha256": "226615e5d53a7f345a645a94800982b9622c41c5e2dec270e9171334999a4b25",
-      "size": 6414822
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-arm64-setup.exe",
+      "sha256": "73af0de2f7845d7808946bed7ce06f399712fd2fe9496ea2fbb79ec627f259ea",
+      "size": 6415153
     },
     {
       "os": "windows",
       "arch": "x64",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-x64-setup.exe",
-      "sha256": "85391618f200b41931d1c186908db5cd89f161d0772ca5353f00f05daa7691ea",
-      "size": 6466175
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-x64-setup.exe",
+      "sha256": "626b145cc2bb45401cbbcbed538841303eb48537921b8031241408df8a54e4be",
+      "size": 6467029
     },
     {
       "os": "macos",
       "arch": "arm64",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-macos-arm64.dmg",
-      "sha256": "b3381b91c9d50cb6747fd4fc7f620a942416caa9cfbff1c7a85f9d170875dcb7",
-      "size": 4432035
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-macos-arm64.dmg",
+      "sha256": "1ecd272d07f751046b677ace3ff82070b3f953654c41dc5944e6065f81afcbfc",
+      "size": 4429038
     },
     {
       "os": "macos",
       "arch": "x64",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-macos-x64.dmg",
-      "sha256": "3f690a454104f817f973435ed4dc7ba61cf844a48068f5e5a235e7655fdfd824",
-      "size": 4575012
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-macos-x64.dmg",
+      "sha256": "66e4578a4fba37f8368e48ef4263884df71e563572d940ca7c16a6018311a86b",
+      "size": 4575158
     },
     {
       "os": "linux",
       "arch": "x64",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-linux-x64.AppImage",
-      "sha256": "394e93885e4a7c15a10d601ee2e83c5e532d0029ac3356e32105e953566e11e2",
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-linux-x64.AppImage",
+      "sha256": "cd851ab415a5b2e1e93b8f089a6b63497e2bf882df30df6613c9921029f294b8",
       "size": 84306424
     },
     {
       "os": "windows",
       "arch": "arm64",
       "variant": "offline",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-arm64-offline-setup.exe",
-      "sha256": "8c7c40b566d7ebf931221c433fb88b95bdc51bfc2163543545f9bb12fef75360",
-      "size": 216095108
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-arm64-offline-setup.exe",
+      "sha256": "a91bdc0a94e302cc98797465cf23c5578ec8697fad6b3947b8b921f643705a47",
+      "size": 216091486
     },
     {
       "os": "windows",
       "arch": "x64",
       "variant": "offline",
-      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.0/XiHanPrint-1.2.0-x64-offline-setup.exe",
-      "sha256": "718e29b1bc5b37c25909c0509bb1e537558962aed50dab492d0e007af698becd",
-      "size": 233502594
+      "url": "https://github.com/XiHanFun/XiHan.PrintDesigner/releases/download/v1.2.1/XiHanPrint-1.2.1-x64-offline-setup.exe",
+      "sha256": "7c84054a4f6e9b40aac4c3560d86c5ecd8f390769421a75cd5d371646f856a1b",
+      "size": 233528751
     }
   ]
 }
