@@ -1,5 +1,22 @@
 # @xihan-print/designer
 
+## 1.2.0
+
+### Minor Changes
+
+- aece886: **调整** 属性面板排得更紧：位置、宽高这类短的两项并成一行，四边边框的开关、线宽、线型与颜色占两行；表格的表头样式、表体样式各成一组，组里只写分项名；表格的列与表尾行并排列出，放不下时折行。
+- c3fa818: **新增** 位置虚线：选中、拖动与改大小时，沿元素四边画贯穿整个画布的虚线，左边与上边的两条标出坐标。缺省打开，设置「打印」一页的「位置虚线」（键 `print.edgeLines`，即 `PRINT_SETTING_KEYS.edgeLines`）可以关掉。语言包新增 `settingsEdgeLines`、`settingsEdgeLinesHint`。
+- f3cfa9a: **新增** 「字段」选项卡：字段从物料面板里拆出来，在左栏单独一页，按字段树一行一个，图标是拖上画布会生成的元素；「导入字段」也移到这一页，没有字段时写明从哪里来。面板 id 是 `PRINT_DESIGNER_PANELS.fields`，新手引导里讲字段的一步落在这一页上。语言包新增 `fieldsHelp`、`fieldsSearch`、`fieldsNoMatches`、`fieldsEmpty`。
+- 63ffd2f: **调整** `@xihan-ui/*` 的 peer 依赖范围升到 `^6.3.0`，宿主要把 XiHan.UI 一起升到 6.3.0 及以上。设计器的左、右、下三栏随之改成一栏一个面板，栏里的内容用选项卡翻页，选项卡可以拖到别的栏、调先后或浮出；属性面板的标题排在控件左边，数字、开关与颜色两条并排。以前存下的面板布局照样读入，同一栏里各面板的高度不再起作用。
+
+### Patch Changes
+
+- Updated dependencies [c3fa818]
+- Updated dependencies [f3cfa9a]
+- Updated dependencies [63ffd2f]
+  - @xihan-print/runtime@1.2.0
+  - @xihan-print/core@1.2.0
+
 ## 1.1.0
 
 ### Minor Changes
