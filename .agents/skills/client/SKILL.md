@@ -11,7 +11,7 @@ description: 开发、修复或测试 XiHan.PrintDesigner 的本地打印客户�
 | --- | --- |
 | 窗口界面 | `pnpm install --frozen-lockfile`、`pnpm typecheck`、`pnpm build` |
 | 检查 | `cargo fmt --all --check`、`cargo clippy --workspace --all-targets --locked -- -D warnings` |
-| 测试 | `cargo test --workspace --locked`（Linux 上套 `xvfb-run -a dbus-run-session --`） |
+| 测试（一次一个 crate） | `cargo test -p xihan-print-client-core --locked`，另两个是 `xihan-print-client-platform`、`xihan-print-client`（Linux 上套 `xvfb-run -a dbus-run-session --`） |
 | 开发运行 | `pnpm tauri dev` |
 | Windows 安装包 | `pwsh installer/build.ps1`（缺省 x64 与 arm64；`-Arch x64` 只打一种，`-PublishOnly` 只编译程序，`-SkipWebView2` 不打 WebView2 安装程序、只用于本机试装；`-WebView2FixedRuntime @{ x64 = '<cab 或目录>'; arm64 = '…' }` 另出打进固定版运行时的离线安装包，只能在 PowerShell 里传） |
 | macOS / Linux 安装包 | `pnpm tauri build --target <三元组> --bundles app,dmg`（Linux 为 `deb,rpm,appimage`），再 `node scripts/collect-bundles.mjs --target <三元组> --out bundles` |
@@ -50,4 +50,4 @@ description: 开发、修复或测试 XiHan.PrintDesigner 的本地打印客户�
 
 ## 门禁
 
-改 `client/` 的提交前跑界面的 `pnpm typecheck`、`pnpm build`，Rust 的 fmt、clippy、构建与测试，再在仓库根跑 `git diff --check`；动了安装脚本时本机用 `build.ps1 -Arch x64 -SkipWebView2` 编一次，核安装包的文件名与版本信息，编出来的文件不入库。
+改 `client/` 的提交前先逐个跑受影响 crate 的测试（`cargo test -p <crate> --locked`，不跑 `--workspace`），通过后再跑界面的 `pnpm typecheck`、`pnpm build` 与 Rust 的 fmt、clippy、构建，最后在仓库根跑 `git diff --check`；动了安装脚本时本机用 `build.ps1 -Arch x64 -SkipWebView2` 编一次，核安装包的文件名与版本信息，编出来的文件不入库。

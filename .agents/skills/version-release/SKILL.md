@@ -20,7 +20,7 @@ description: 为 XiHan.PrintDesigner 定版本、消费变更集、进出 rc 预
 3. 预发布里再出一版：加变更集，`-Channel keep -Level derived`，序号自动加一（rc.1 → rc.2）。转正式版：`-Channel release`，执行 `changeset pre exit`，预发布期间用过的变更集此时才被消费、删掉。
 4. 进预发布时序号缺省从 0 起。要从别的号起（首发定的是 `1.0.0-rc.1`）：先 `pnpm exec changeset pre enter rc`，再把三个包的 `version` 临时写成 `<目标正式号>-rc.<N-1>`，然后 `-Channel keep -Level derived`。changesets 的序号按包的当前版本推：没有预发布后缀时出 0，是 `-rc.k` 时出 k+1。跑完核对三个包的版本、`pre.json` 的 `initialVersions` 仍是原来的号，以及 `RELEASE_TAG=v<版本> node scripts/release/check-release-tag.mjs` 通过。先在 `git worktree add --detach` 的临时副本里试（副本里自己装依赖，不要把 node_modules junction 到主检出）。
 5. 看一遍三个包的 `package.json` 与 `CHANGELOG.md`、`.changeset/`、`client/Cargo.toml` 与 `client/Cargo.lock`；在 `docs/changelog.md` 补这一版的一节，客户端的改动并进同一节（见 changelog-collect）。
-6. 门禁：`print/` 的 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm test`、`pnpm gate:publish`、`pnpm smoke --pack`；`docs/` 的 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`；`git diff --check`。退出码全 0 再提交 `build: v<版本>`。
+6. 先逐个跑这一版改到的包（`pnpm test <包>`），通过后再跑门禁；发版前同样绝对禁止在本机跑全量单测，全部包的结果看这个提交的 CI。门禁是 `print/` 的 `pnpm lint`、`pnpm build`、`pnpm typecheck`、`pnpm gate:publish`、`pnpm smoke --pack`；`docs/` 的 `pnpm gate:gen`、`pnpm check:examples`、`pnpm lint`、`pnpm typecheck`、`pnpm build`；`git diff --check`。退出码全 0 再提交 `build: v<版本>`。
 
 ## 发布（用户明确要求时）
 

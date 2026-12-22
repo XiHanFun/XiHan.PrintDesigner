@@ -23,4 +23,4 @@ description: 审查 XiHan.PrintDesigner 的测试有没有价值、是否重复�
 - 外观与真实交互（光标、动画、浮层位置）不在单测里保证，靠浏览器里核对；审查时指出哪些结论只能这样验。
 - **client**：xUnit v3，走 Microsoft.Testing.Platform。原始通道的集成测试要一台指向文件的「Generic / Text Only」打印机，经 `XIHAN_PRINT_TEST_PRINTER`、`XIHAN_PRINT_TEST_OUTPUT` 告知，没配时跳过，不要把跳过当成通过。
 
-输出按风险排序，附文件与行号。用户没要求运行时以静态审查为主，不因缺测试就动代码。
+输出按风险排序，附文件与行号。用户没要求运行时以静态审查为主；要运行时只跑被审查的用例或所在的包，一次一个包，绝对禁止全量单测（见 `AGENTS.md`「分包跑，禁止全量」）；不因缺测试就动代码。

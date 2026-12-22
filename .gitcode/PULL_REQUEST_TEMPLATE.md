@@ -30,10 +30,10 @@
 
 ## 自测清单
 
+- [ ] 受影响的包已逐个跑过 `pnpm test <包>`，都通过
 - [ ] `pnpm lint` 通过
 - [ ] `pnpm build` 通过
 - [ ] `pnpm typecheck` 通过
-- [ ] `pnpm test` 通过
 - [ ] 未引入第三方运行时依赖
 - [ ] 模板仍是纯数据：没有引入 `eval`、`new Function` 或动态脚本
 - [ ] 如为破坏性变更，已在下方「破坏性变更」中说明
