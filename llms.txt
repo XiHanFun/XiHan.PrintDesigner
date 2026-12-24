@@ -1,6 +1,6 @@
 # 曦寒打印设计器
 
-> 框架无关的打印设计器：以原生 Web Components 交付，模板是纯 JSON，在浏览器里按数据分页、预览与打印；配套的本地打印客户端负责静默打印、原始指令与导出 PDF。
+> 框架无关的可视化打印设计器：以原生 Web Components 交付，模板是纯 JSON，在浏览器里按数据分页、预览与打印；配套的本地打印客户端负责静默打印、原始指令与导出 PDF。
 
 本文件由文档站构建期生成，内容与仓库文档同源。
 
@@ -15,7 +15,7 @@
 
 - [更新日志](https://print.docs.xihanfun.com/changelog): 只记录使用者能感知的变更，按 新增 / 调整 / 优化 / 修复 / 移除 排列，要动手的事写在各版的「升级须知」里。
 - [曦寒打印设计器](https://print.docs.xihanfun.com/): 框架无关的打印模板设计、预览与打印
-- [介绍](https://print.docs.xihanfun.com/introduction): 曦寒打印设计器（XiHan.PrintDesigner）是一款框架无关的打印设计器：以原生 Web Components 交付，可视化设计打印模板，在浏览器里按数据分页、预览与打印；配合本地打印客户端，还能不弹对话框直接打到指定的打印机。
+- [介绍](https://print.docs.xihanfun.com/introduction): 曦寒打印设计器（XiHan.PrintDesigner）是一款框架无关的可视化打印设计器：以原生 Web Components 交付，可视化设计打印模板，在浏览器里按数据分页、预览与打印；配合本地打印客户端，还能不弹对话框直接打到指定的打印机。
 - [在线预览](https://print.docs.xihanfun.com/preview)
 - [快速开始](https://print.docs.xihanfun.com/quickstart): 这一页在任意前端项目里装上运行时，把一张送货单模板按数据排成输出页显示出来，再调起浏览器的打印对话框。
 
