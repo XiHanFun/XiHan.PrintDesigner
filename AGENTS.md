@@ -4,7 +4,7 @@
 
 ## 仓库概览
 
-XiHan.PrintDesigner 是框架无关的打印设计器，以原生 Web Components 交付，任何前端项目都能使用。本仓库是开源版（MIT），必须能独立安装、构建和使用，不接收依赖私有包的代码。
+XiHan.PrintDesigner 是框架无关的可视化打印设计器，以原生 Web Components 交付，任何前端项目都能使用。本仓库是开源版（MIT），必须能独立安装、构建和使用，不接收依赖私有包的代码。
 
 本仓库还包含本地打印客户端（Windows、macOS、Linux 上带主窗口的桌面程序，Rust + Tauri 2，放在 `client/`），约定见「打印客户端」一节。
 

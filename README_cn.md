@@ -2,7 +2,7 @@
 
 <h1>XiHan.PrintDesigner</h1>
 
-<h3>快速、轻量、高效、用心的框架无关打印设计器</h3>
+<h3>框架无关的可视化打印设计器</h3>
 
 <p>
   <a href="https://github.com/XiHanFun/XiHan.PrintDesigner/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/XiHanFun/XiHan.PrintDesigner/ci.yml?branch=dev&style=flat-square&label=CI" /></a>
@@ -23,7 +23,7 @@
 
 </div>
 
-XiHan.PrintDesigner 是框架无关的打印设计器，以 Web Components 交付，可视化设计打印模板，支持浏览器预览与打印，配合本地客户端可静默直打，属曦寒懿（XiHanFun）开源生态。
+XiHan.PrintDesigner 基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用。拖拽设计打印模板，毫米级排版，支持文本、表格、图片、条码、二维码、自动分页与合计，浏览器里预览打印；配合本地打印客户端可静默打印、指定打印机、导出 PDF。零第三方依赖，模板是纯 JSON。属曦寒懿（XiHanFun）开源生态。
 
 ## 特性
 
@@ -87,12 +87,12 @@ pnpm dev
 
 | 项目 | 说明 |
 | --- | --- |
-| [XiHan.Framework](https://github.com/XiHanFun/XiHan.Framework) | .NET 微内核开发框架 |
-| [XiHan.UI](https://github.com/XiHanFun/XiHan.UI) | 框架无关 Headless UI 组件库 |
-| [XiHan.BasicApp](https://github.com/XiHanFun/XiHan.BasicApp) | 基于 XiHan.Framework 和 XiHan.UI 的超高颜值通用中后台内核 |
-| [XiHan.FlowDesigner](https://github.com/XiHanFun/XiHan.FlowDesigner) | 框架无关流程设计器 |
-| [XiHan.FormDesigner](https://github.com/XiHanFun/XiHan.FormDesigner) | 框架无关表单设计器 |
-| [XiHan.ReportDesigner](https://github.com/XiHanFun/XiHan.ReportDesigner) | 框架无关报表设计器 |
+| [XiHan.Framework](https://github.com/XiHanFun/XiHan.Framework) | 基于 .NET 的微内核开发框架 |
+| [XiHan.UI](https://github.com/XiHanFun/XiHan.UI) | 框架无关的 Headless UI 组件库 |
+| [XiHan.BasicApp](https://github.com/XiHanFun/XiHan.BasicApp) | 基于 .NET + Vue 的超高颜值通用中后台开发框架 |
+| [XiHan.FlowDesigner](https://github.com/XiHanFun/XiHan.FlowDesigner) | 框架无关的可视化流程设计器 |
+| [XiHan.FormDesigner](https://github.com/XiHanFun/XiHan.FormDesigner) | 框架无关的可视化表单设计器 |
+| [XiHan.ReportDesigner](https://github.com/XiHanFun/XiHan.ReportDesigner) | 框架无关的可视化报表设计器 |
 
 ## 文档
 

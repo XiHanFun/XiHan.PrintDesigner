@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { defineXiHanConfig } from '@xihanfun/vitepress-theme/config'
 
 const title = '曦寒打印设计器文档'
-const description = '框架无关的打印设计器，以 Web Components 交付，配套本地打印客户端'
+const description = '框架无关的可视化打印设计器，基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用，配套本地打印客户端'
 const keywords = '曦寒,曦寒懿,打印设计器,打印模板,Web Components,静默打印,打印客户端,XiHanFun,XiHan.PrintDesigner'
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url))
@@ -199,7 +199,7 @@ export default defineXiHanConfig({
   llms: {
     title: '曦寒打印设计器',
     summary:
-      '框架无关的打印设计器：以原生 Web Components 交付，模板是纯 JSON，在浏览器里按数据分页、预览与打印；配套的本地打印客户端负责静默打印、原始指令与导出 PDF。',
+      '框架无关的可视化打印设计器：以原生 Web Components 交付，模板是纯 JSON，在浏览器里按数据分页、预览与打印；配套的本地打印客户端负责静默打印、原始指令与导出 PDF。',
     site: 'https://print.docs.xihanfun.com',
     sections: [
       { dir: '.', label: '开始' },

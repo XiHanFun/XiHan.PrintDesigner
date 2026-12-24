@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@11.7.0",
-  "description": "XiHan.PrintDesigner 文档站：框架无关的打印设计器，以 Web Components 交付，配套本地打印客户端。",
+  "description": "XiHan.PrintDesigner 文档站：框架无关的可视化打印设计器，基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用，配套本地打印客户端。",
   "author": {
     "name": "XiHanFun"
   },

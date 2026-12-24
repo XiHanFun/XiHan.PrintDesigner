@@ -5,7 +5,7 @@ titleTemplate: 框架无关的打印模板设计、预览与打印
 
 hero:
   name: 曦寒打印设计器
-  text: 框架无关的打印模板设计器
+  text: 框架无关的可视化<br>打印设计器
   tagline: 原生 Web Components · 模板即 JSON · 按数据分页 · 浏览器打印与静默直打
   image:
     src: /images/logo.png
