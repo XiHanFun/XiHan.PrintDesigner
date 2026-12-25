@@ -10,6 +10,8 @@ import { extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineXiHanConfig } from '@xihanfun/vitepress-theme/config'
 
+// 站点地址，与 package.json 的 homepage 一致；sitemap.xml 与 llms.txt 里的链接都以它开头
+const site = 'https://print.docs.xihanfun.com'
 const title = '曦寒打印设计器文档'
 const description = '框架无关的可视化打印设计器，基于 Web Components，Vue、React、Angular、原生 HTML 都能直接用，配套本地打印客户端'
 const keywords = '曦寒,曦寒懿,打印设计器,打印模板,Web Components,静默打印,打印客户端,XiHanFun,XiHan.PrintDesigner'
@@ -121,6 +123,7 @@ const nav: DefaultTheme.NavItem[] = [
       {
         text: '官方生态',
         items: [
+          { text: '社区官网', link: 'https://www.xihanfun.com' },
           { text: '开发框架', link: 'https://framework.docs.xihanfun.com' },
           { text: '视图组件', link: 'https://ui.docs.xihanfun.com' },
           { text: '基础应用', link: 'https://basicapp.docs.xihanfun.com' },
@@ -190,6 +193,8 @@ export default defineXiHanConfig({
   description,
   keywords,
   repo: 'XiHan.PrintDesigner',
+  // 构建时产出 sitemap.xml，public/robots.txt 指向它
+  sitemap: { hostname: site },
   banner: {
     id: '2026-11-designers-release',
     text: '生态产品多个设计器现已发布正式版',
@@ -200,7 +205,7 @@ export default defineXiHanConfig({
     title: '曦寒打印设计器',
     summary:
       '框架无关的可视化打印设计器：以原生 Web Components 交付，模板是纯 JSON，在浏览器里按数据分页、预览与打印；配套的本地打印客户端负责静默打印、原始指令与导出 PDF。',
-    site: 'https://print.docs.xihanfun.com',
+    site,
     sections: [
       { dir: '.', label: '开始' },
       { dir: 'ai', label: 'AI 辅助开发' },
@@ -239,6 +244,8 @@ export default defineXiHanConfig({
     },
   },
   themeConfig: {
+    // 左上角显示的项目名；浏览器标签与搜索结果用上面的 title
+    siteTitle: 'XiHan.PrintDesigner',
     nav,
     sidebar,
   },
