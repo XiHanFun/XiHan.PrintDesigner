@@ -63,9 +63,9 @@ export interface LongTextElement extends ElementBase<'longText'> {
  * 字段值已是富文本文档对象时 source 为 document。文档是 @xihan-ui/core/rich-text 的 RichTextDocument，
  * 其中行内字段的 format 按值格式解释。
  */
-export type RichTextContent
-  = | { kind: 'static', document: RichTextDocument }
-    | { kind: 'field', field: string, source: RichTextSource }
+export type RichTextContent =
+  | { kind: 'static', document: RichTextDocument }
+  | { kind: 'field', field: string, source: RichTextSource }
 
 /** 随内容纵向延展并可跨页续排的富文本：段落、标题、列表、分隔线与带样式的文字。 */
 export interface RichTextElement extends ElementBase<'richText'> {
@@ -173,18 +173,18 @@ export interface ExtensionElement extends ElementBase<string> {
 }
 
 /** 内置元素。 */
-export type PrintElement
-  = | TextElement
-    | LongTextElement
-    | RichTextElement
-    | TableElement
-    | ImageElement
-    | LineElement
-    | RectElement
-    | EllipseElement
-    | BarCodeElement
-    | MatrixCodeElement
-    | PageNumberElement
+export type PrintElement =
+  | TextElement
+  | LongTextElement
+  | RichTextElement
+  | TableElement
+  | ImageElement
+  | LineElement
+  | RectElement
+  | EllipseElement
+  | BarCodeElement
+  | MatrixCodeElement
+  | PageNumberElement
 
 /** 内置元素类型。 */
 export type PrintElementType = PrintElement['type']

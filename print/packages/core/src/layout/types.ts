@@ -71,11 +71,11 @@ export interface PaginateOptions {
  * - done：这个页面模板排完，共 sheets 页。
  * 重排时只报最后采用的那一次的 split 与 move。
  */
-export type PaginationStep
-  = | { readonly kind: 'page', readonly pageId: string, readonly pageIndex: number, readonly firstNumber: number }
-    | { readonly kind: 'reflow', readonly pageId: string, readonly assumed: number, readonly sheets: number }
-    | { readonly kind: 'split' | 'move', readonly pageId: string, readonly elementId: string, readonly from: number, readonly to: number }
-    | { readonly kind: 'done', readonly pageId: string, readonly sheets: number }
+export type PaginationStep =
+  | { readonly kind: 'page', readonly pageId: string, readonly pageIndex: number, readonly firstNumber: number }
+  | { readonly kind: 'reflow', readonly pageId: string, readonly assumed: number, readonly sheets: number }
+  | { readonly kind: 'split' | 'move', readonly pageId: string, readonly elementId: string, readonly from: number, readonly to: number }
+  | { readonly kind: 'done', readonly pageId: string, readonly sheets: number }
 
 /** 跨页续排元素的分段位置。 */
 export interface LayoutFragment {
@@ -279,17 +279,17 @@ export interface ExtensionLayoutBox extends LayoutBoxBase {
   fragment?: LayoutFragment
 }
 
-export type LayoutBox
-  = | TextLayoutBox
-    | ExtensionLayoutBox
-    | RichTextLayoutBox
-    | ImageLayoutBox
-    | LineLayoutBox
-    | RectLayoutBox
-    | EllipseLayoutBox
-    | BarCodeLayoutBox
-    | MatrixCodeLayoutBox
-    | TableLayoutBox
+export type LayoutBox =
+  | TextLayoutBox
+  | ExtensionLayoutBox
+  | RichTextLayoutBox
+  | ImageLayoutBox
+  | LineLayoutBox
+  | RectLayoutBox
+  | EllipseLayoutBox
+  | BarCodeLayoutBox
+  | MatrixCodeLayoutBox
+  | TableLayoutBox
 
 /** 输出页选中的页眉或页脚带区。 */
 export interface LayoutBand {

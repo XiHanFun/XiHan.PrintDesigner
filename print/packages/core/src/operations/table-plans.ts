@@ -21,9 +21,9 @@ export const MIN_TABLE_COLUMN_WIDTH = 1
 export type TablePlanRefusal = 'table.lastColumn' | 'table.columnSpanned' | 'table.nothingToMerge' | 'table.nothingToSplit'
 
 /** 计划结果：成功时给出 updateElement 的属性修改。 */
-export type TablePlanResult
-  = | { readonly ok: true, readonly changes: PropertyChange[] }
-    | { readonly ok: false, readonly code: TablePlanRefusal }
+export type TablePlanResult =
+  | { readonly ok: true, readonly changes: PropertyChange[] }
+  | { readonly ok: false, readonly code: TablePlanRefusal }
 
 /** 列宽怎样跟着变：keep 保持表格宽度、各列按比例缩放；resize 改变表格宽度、其余列不动。 */
 export type TableColumnFit = 'keep' | 'resize'

@@ -19,12 +19,12 @@ import { placeRichText } from './rich-text'
 import { placeTable } from './table'
 
 /** 已取值与测量的正文元素；scope 为元素的诊断定位。 */
-export type BodyItem
-  = | { kind: 'fixed', element: PrintElement, index: number, scope: DiagnosticScope, box: LayoutBox }
-    | { kind: 'longText', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedLongText }
-    | { kind: 'richText', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedRichText }
-    | { kind: 'table', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedTable }
-    | { kind: 'extension', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedExtensionFlow }
+export type BodyItem =
+  | { kind: 'fixed', element: PrintElement, index: number, scope: DiagnosticScope, box: LayoutBox }
+  | { kind: 'longText', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedLongText }
+  | { kind: 'richText', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedRichText }
+  | { kind: 'table', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedTable }
+  | { kind: 'extension', element: PrintElement, index: number, scope: DiagnosticScope, prepared: PreparedExtensionFlow }
 
 /** 正文排版结果。 */
 export interface BodyLayout {
@@ -114,8 +114,7 @@ function placeFlow(
  */
 export function layoutBody(items: readonly BodyItem[], geometry: BodyGeometry, context: LayoutContext): BodyLayout {
   const order = [...items].sort((a, b) =>
-    a.element.y - b.element.y || a.element.height - b.element.height || a.index - b.index,
-  )
+    a.element.y - b.element.y || a.element.height - b.element.height || a.index - b.index)
   const placed: { designBottom: number, end: SheetCursor }[] = []
   const results = new Map<number, Placement>()
   let truncated = false

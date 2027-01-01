@@ -415,10 +415,12 @@ describe('本地客户端', () => {
     const observer = new MutationObserver((records) => {
       for (const node of records.flatMap(record => Array.from(record.addedNodes))) {
         if (node instanceof HTMLIFrameElement) {
-          node.addEventListener('load', () => {
+          const stub = (): void => {
             const win = node.contentWindow!
             win.print = () => void win.dispatchEvent(new Event('afterprint'))
-          })
+          }
+          stub()
+          node.addEventListener('load', stub)
         }
       }
     })

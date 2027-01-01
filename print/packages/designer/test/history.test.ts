@@ -13,6 +13,7 @@ import type { PrintEditor } from '../src/editor'
 import { createDocument, createElementRegistry, createPage } from '@xihan-print/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { definePrintDesigner } from '../src'
+import { isDisabled } from './helpers'
 
 const editors: PrintEditor[] = []
 
@@ -152,13 +153,13 @@ describe('历史命令', () => {
     expect([toolbarItem('undo').getAttribute('aria-label'), toolbarItem('redo').getAttribute('aria-label')]).toEqual(['Undo: Delete Rectangle b', 'Redo'])
     toolbarItem('undo').click()
     await designer.updateComplete
-    expect([toolbarItem('undo').disabled, toolbarItem('redo').getAttribute('aria-label')]).toEqual([true, 'Redo: Delete Rectangle b'])
+    expect([isDisabled(toolbarItem('undo')), toolbarItem('redo').getAttribute('aria-label')]).toEqual([true, 'Redo: Delete Rectangle b'])
   })
 
   it('清空历史不上工具栏，经 commandLayout 放上去；先弹确认框，按确定才清空，模板与是否改过不变；只读时不可用', async () => {
     designer.commandLayout = { toolbar: [['undo', 'redo', 'clear-history']] }
     await designer.updateComplete
-    expect(toolbarItem('clear-history').disabled).toBe(true)
+    expect(isDisabled(toolbarItem('clear-history'))).toBe(true)
     designer.select({ elements: ['b'] })
     key('Delete')
     await designer.updateComplete
@@ -175,12 +176,12 @@ describe('历史命令', () => {
     confirmButtons()[1]!.click()
     await vi.waitFor(() => expect(history().canUndo).toBe(false))
     await designer.updateComplete
-    expect([designer.schema, designer.dirty, toolbarItem('undo').disabled, toolbarItem('clear-history').disabled]).toEqual([schema, true, true, true])
+    expect([designer.schema, designer.dirty, isDisabled(toolbarItem('undo')), isDisabled(toolbarItem('clear-history'))]).toEqual([schema, true, true, true])
 
     designer.addElement('image', { x: 0, y: 0 })
     designer.readonly = true
     await designer.updateComplete
-    expect([toolbarItem('clear-history').disabled, toolbarItem('undo').disabled]).toEqual([true, true])
+    expect([isDisabled(toolbarItem('clear-history')), isDisabled(toolbarItem('undo'))]).toEqual([true, true])
   })
 })
 

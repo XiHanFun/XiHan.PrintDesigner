@@ -11,9 +11,9 @@ import type { PageBandKey } from './schema/options'
 export type ElementRegion = 'body' | 'header' | 'footer'
 
 /** 元素容器：页面正文，或页眉、页脚中的某个带区。 */
-export type ElementContainerRef
-  = | { pageId: string, region: 'body' }
-    | { pageId: string, region: 'header' | 'footer', band: PageBandKey }
+export type ElementContainerRef =
+  | { pageId: string, region: 'body' }
+  | { pageId: string, region: 'header' | 'footer', band: PageBandKey }
 
 /** 元素在文档中的位置。 */
 export interface ElementLocation {

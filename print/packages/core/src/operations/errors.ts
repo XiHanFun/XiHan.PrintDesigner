@@ -6,17 +6,17 @@
 import type { IssueParams } from '../validation/issues'
 
 /** 操作无法执行的原因。 */
-export type PrintOperationErrorCode
-  = | 'element.notFound'
-    | 'page.notFound'
-    | 'band.notFound'
-    | 'band.exists'
-    | 'id.duplicate'
-    | 'path.invalid'
-    | 'path.protected'
-    | 'value.invalid'
-    | 'index.outOfRange'
-    | 'operation.unknown'
+export type PrintOperationErrorCode =
+  | 'element.notFound'
+  | 'page.notFound'
+  | 'band.notFound'
+  | 'band.exists'
+  | 'id.duplicate'
+  | 'path.invalid'
+  | 'path.protected'
+  | 'value.invalid'
+  | 'index.outOfRange'
+  | 'operation.unknown'
 
 /** 操作无法执行时抛出的错误，`code` 与 `params` 供调用方判断与生成文案。 */
 export class PrintOperationError extends Error {

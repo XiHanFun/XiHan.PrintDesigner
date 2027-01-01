@@ -23,6 +23,8 @@ export default antfu(
       'no-eval': 'error',
       'no-implied-eval': 'error',
       'no-new-func': 'error',
+      // 换行由作者按语义断，不按长度统一重排
+      'antfu/reasonable-newline': 'off',
     },
   },
   {

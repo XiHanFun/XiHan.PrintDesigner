@@ -126,21 +126,21 @@ export interface UpdateDocumentOperation {
 }
 
 /** 编辑操作。 */
-export type PrintOperation
-  = | AddElementOperation
-    | RemoveElementOperation
-    | UpdateElementOperation
-    | MoveElementsOperation
-    | ResizeElementOperation
-    | ReorderElementOperation
-    | AddPageOperation
-    | RemovePageOperation
-    | MovePageOperation
-    | UpdatePageOperation
-    | AddBandOperation
-    | RemoveBandOperation
-    | UpdateDocumentOperation
-    | ReplaceDocumentOperation
+export type PrintOperation =
+  | AddElementOperation
+  | RemoveElementOperation
+  | UpdateElementOperation
+  | MoveElementsOperation
+  | ResizeElementOperation
+  | ReorderElementOperation
+  | AddPageOperation
+  | RemovePageOperation
+  | MovePageOperation
+  | UpdatePageOperation
+  | AddBandOperation
+  | RemoveBandOperation
+  | UpdateDocumentOperation
+  | ReplaceDocumentOperation
 
 /** 编辑操作的种类。 */
 export type PrintOperationType = PrintOperation['type']

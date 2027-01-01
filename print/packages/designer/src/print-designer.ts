@@ -328,15 +328,15 @@ const GRID_MIN_PIXELS = 8
 type StringKey = { [K in keyof PrintDesignerTranslations]: PrintDesignerTranslations[K] extends string ? K : never }[keyof PrintDesignerTranslations]
 
 /** 设计器自带的命令。 */
-type Command
-  = | 'cut' | 'copy' | 'paste' | 'duplicate' | 'delete' | 'select-all'
-    | 'align-left' | 'align-center' | 'align-right' | 'align-top' | 'align-middle' | 'align-bottom'
-    | 'distribute-horizontal' | 'distribute-vertical'
-    | 'bring-to-front' | 'bring-forward' | 'send-backward' | 'send-to-back'
-    | 'zoom-out' | 'zoom-in' | 'zoom-to-fit' | 'zoom-to-actual' | 'grid' | 'snap'
-    | 'design' | 'preview' | 'print' | 'edit-table' | 'exit-table-edit'
-    | 'previous-page' | 'next-page' | 'add-page' | 'duplicate-page' | 'remove-page' | 'move-page-up' | 'move-page-down'
-    | TableCommand
+type Command =
+  | 'cut' | 'copy' | 'paste' | 'duplicate' | 'delete' | 'select-all'
+  | 'align-left' | 'align-center' | 'align-right' | 'align-top' | 'align-middle' | 'align-bottom'
+  | 'distribute-horizontal' | 'distribute-vertical'
+  | 'bring-to-front' | 'bring-forward' | 'send-backward' | 'send-to-back'
+  | 'zoom-out' | 'zoom-in' | 'zoom-to-fit' | 'zoom-to-actual' | 'grid' | 'snap'
+  | 'design' | 'preview' | 'print' | 'edit-table' | 'exit-table-edit'
+  | 'previous-page' | 'next-page' | 'add-page' | 'duplicate-page' | 'remove-page' | 'move-page-up' | 'move-page-down'
+  | TableCommand
 
 const ALIGN: Readonly<Record<string, AlignMode>> = {
   'align-left': 'left',

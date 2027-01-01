@@ -69,8 +69,7 @@ describe('合法文档', () => {
 
   it('各类型默认元素放进正文后没有 error，只有提示未绑定或内容为空的 warning', () => {
     const elements = PRINT_ELEMENT_TYPES.map((type, index) =>
-      registry.createElement(type, { id: `e${index}`, x: 15, y: 30 + index * 2 }),
-    )
+      registry.createElement(type, { id: `e${index}`, x: 15, y: 30 + index * 2 }))
     const report = validateDocument(withBody(...elements))
     expect(report.valid).toBe(true)
     expect(summarize(report)).toEqual([
@@ -396,8 +395,7 @@ describe('内容来源与格式', () => {
       { kind: 'numeral', style: 'greek' },
     ]
     const elements = formats.map((format, index) =>
-      element('text', `t${index}`, { content: { kind: 'field', field: 'v', format } }),
-    )
+      element('text', `t${index}`, { content: { kind: 'field', field: 'v', format } }))
     expect(issuesOf(withBody(...elements))).toEqual([
       'format.invalidOption@pages.0.elements.0.content.format.decimals',
       'format.invalidOption@pages.0.elements.1.content.format.decimals',
@@ -565,8 +563,7 @@ describe('图形、条码与二维码', () => {
       ['upca', ''],
     ]
     const elements = cases.map(([format, text], index) =>
-      element('barCode', `b${index}`, { format, content: { kind: 'static', text } }),
-    )
+      element('barCode', `b${index}`, { format, content: { kind: 'static', text } }))
     elements.push(element('barCode', 'bound', { format: 'ean13', content: { kind: 'field', field: 'sku' } }))
     const report = validateDocument(withBody(...elements))
     expect(summarize(report)).toEqual([

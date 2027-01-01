@@ -63,11 +63,11 @@ export interface TableExpressionCellContent {
 }
 
 /** 表体单元格内容来源。 */
-export type TableCellContent
-  = | TableFieldCellContent
-    | TableTemplateCellContent
-    | TableRowNumberCellContent
-    | TableExpressionCellContent
+export type TableCellContent =
+  | TableFieldCellContent
+  | TableTemplateCellContent
+  | TableRowNumberCellContent
+  | TableExpressionCellContent
 
 /** 表格列。 */
 export interface TableColumn {

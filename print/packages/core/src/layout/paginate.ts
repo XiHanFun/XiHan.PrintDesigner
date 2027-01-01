@@ -105,8 +105,7 @@ function layoutPage(page: PrintPage, pageIndex: number, firstNumber: number, lim
   const context: LayoutContext = trace === undefined ? outer : { ...outer, trace: step => trace({ ...step, pageId: page.id }) }
   const paper = getPaperSize(page)
   const items = page.elements.map((element, index) =>
-    prepareBodyItem(element, index, context, elementScope(['pages', pageIndex, 'elements'], index, element)),
-  )
+    prepareBodyItem(element, index, context, elementScope(['pages', pageIndex, 'elements'], index, element)))
   const itemsById = new Map(items.map(item => [item.element.id, item]))
 
   const bandBoxes = new Map<string, ElementBox[]>()

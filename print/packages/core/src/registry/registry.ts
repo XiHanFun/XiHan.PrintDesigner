@@ -53,8 +53,7 @@ export function createElementRegistry(
 
   const categories = [...new Set<string>([...ELEMENT_CATEGORIES, ...prototypes.map(prototype => prototype.category)])]
   const sorted = [...prototypes].sort((a, b) =>
-    categories.indexOf(a.category) - categories.indexOf(b.category) || a.order - b.order,
-  )
+    categories.indexOf(a.category) - categories.indexOf(b.category) || a.order - b.order)
 
   const get = ((type: string) => byType.get(type)) as ElementRegistry['get']
 

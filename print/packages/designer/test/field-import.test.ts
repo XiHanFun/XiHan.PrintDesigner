@@ -14,6 +14,7 @@ import { createDocument, createElementRegistry, createPage } from '@xihan-print/
 import { DesignerExtensionError } from '@xihan-ui/designer-kit'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { definePrintDesigner } from '../src'
+import { isDisabled } from './helpers'
 
 const registry = createElementRegistry()
 
@@ -93,13 +94,13 @@ describe('导入字段', () => {
     designer.setAttribute('fields-readonly', '')
     await designer.updateComplete
     const toolbarButton = (): HTMLButtonElement => designer.querySelector<HTMLButtonElement>('[data-part="command-bar"] button[value="import-fields"]')!
-    expect([importButton(), toolbarButton().disabled]).toEqual([null, true])
+    expect([importButton(), isDisabled(toolbarButton())]).toEqual([null, true])
     designer.setAttribute('fields-readonly', 'false')
     await designer.updateComplete
-    expect([importButton() !== null, toolbarButton().disabled]).toEqual([true, false])
+    expect([importButton() !== null, isDisabled(toolbarButton())]).toEqual([true, false])
     designer.readonly = true
     await designer.updateComplete
-    expect([importButton(), toolbarButton().disabled]).toEqual([null, true])
+    expect([importButton(), isDisabled(toolbarButton())]).toEqual([null, true])
   })
 
   it('扩展的字段来源交给对话框；字段来源 id 重名时抛 DesignerExtensionError', async () => {

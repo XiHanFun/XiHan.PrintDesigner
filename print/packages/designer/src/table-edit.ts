@@ -21,17 +21,17 @@ import {
 import { nextFreeId } from '@xihan-ui/designer-kit'
 
 /** 表格编辑态的命令。 */
-export type TableCommand
-  = | 'insert-column-left'
-    | 'insert-column-right'
-    | 'remove-column'
-    | 'move-column-left'
-    | 'move-column-right'
-    | 'insert-footer-row-above'
-    | 'insert-footer-row-below'
-    | 'remove-footer-row'
-    | 'merge-cell-right'
-    | 'split-cell'
+export type TableCommand =
+  | 'insert-column-left'
+  | 'insert-column-right'
+  | 'remove-column'
+  | 'move-column-left'
+  | 'move-column-right'
+  | 'insert-footer-row-above'
+  | 'insert-footer-row-below'
+  | 'remove-footer-row'
+  | 'merge-cell-right'
+  | 'split-cell'
 
 /** 全部表格命令，按右键菜单里的顺序。 */
 export const TABLE_COMMANDS: readonly TableCommand[] = [

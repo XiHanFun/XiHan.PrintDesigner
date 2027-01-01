@@ -42,25 +42,25 @@ export type SidesControl = Extract<KitPropertyControl, { kind: 'sides' }> & { re
  * 属性编辑方式：@xihan-ui/designer-kit/properties 的内建编辑方式（数值的单位取打印的单位），
  * 加上打印专属的复合类型；复合类型由设计器提供对应的专用编辑器。
  */
-export type PropertyControl
-  = | Exclude<KitPropertyControl, { kind: 'number' | 'sides' }>
-    | NumberControl
-    | SidesControl
-    | { kind: 'textContent' }
-    | { kind: 'richTextContent' }
-    | { kind: 'imageSource' }
-    | { kind: 'valueFormat' }
-    | { kind: 'stroke' }
-    | { kind: 'borderSides' }
-    | { kind: 'cellStyle' }
-    | { kind: 'tableColumns' }
-    | { kind: 'tableFooterRows' }
-    | { kind: 'pageNumberFormat' }
-    | { kind: 'matrixCodeLevel' }
-    | { kind: 'paper' }
-    | { kind: 'watermark' }
-    | { kind: 'cellContent' }
-    | { kind: 'footerCellContent' }
+export type PropertyControl =
+  | Exclude<KitPropertyControl, { kind: 'number' | 'sides' }>
+  | NumberControl
+  | SidesControl
+  | { kind: 'textContent' }
+  | { kind: 'richTextContent' }
+  | { kind: 'imageSource' }
+  | { kind: 'valueFormat' }
+  | { kind: 'stroke' }
+  | { kind: 'borderSides' }
+  | { kind: 'cellStyle' }
+  | { kind: 'tableColumns' }
+  | { kind: 'tableFooterRows' }
+  | { kind: 'pageNumberFormat' }
+  | { kind: 'matrixCodeLevel' }
+  | { kind: 'paper' }
+  | { kind: 'watermark' }
+  | { kind: 'cellContent' }
+  | { kind: 'footerCellContent' }
 
 /** 属性编辑方式的种类。 */
 export type PropertyControlKind = PropertyControl['kind']

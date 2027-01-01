@@ -14,6 +14,7 @@ import { createDocument, createElementRegistry, createPage } from '@xihan-print/
 import { onDiagnostic, resetDiagnostics, setDiagnosticsConsoleOutput, setDiagnosticsDedupe, setDiagnosticsLevel } from '@xihan-ui/core'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { definePrintDesigner, PRINT_DESIGNER_HELP_URL } from '../src'
+import { isDisabled } from './helpers'
 
 const registry = createElementRegistry()
 
@@ -166,12 +167,12 @@ describe('翻页条', () => {
     const groups = Array.from(strip().querySelectorAll('[data-xh-part="group"]'), group => Array.from(group.querySelectorAll('button'), item => item.value))
     expect(groups).toEqual([['previous-page', 'page-menu', 'next-page'], ['add-page', 'duplicate-page', 'remove-page']])
     expect(pageButton()).toEqual(['1 / 2', 'Page 1 / 2: Page 1'])
-    expect([button('previous-page').disabled, button('next-page').disabled]).toEqual([true, false])
+    expect([isDisabled(button('previous-page')), isDisabled(button('next-page'))]).toEqual([true, false])
     button('next-page').click()
     await settle()
     expect(designer.activePageId).toBe('q')
     expect(pageButton()).toEqual(['2 / 2', 'Page 2 / 2: 明细页'])
-    expect([button('previous-page').disabled, button('next-page').disabled, button('remove-page').getAttribute('data-tone')]).toEqual([false, true, 'danger'])
+    expect([isDisabled(button('previous-page')), isDisabled(button('next-page')), button('remove-page').getAttribute('data-tone')]).toEqual([false, true, 'danger'])
   })
 
   it('页码菜单：上半是全部页面模板（单选，当前那个打勾），下半是上移、下移；选中一项切过去', async () => {
@@ -202,7 +203,7 @@ describe('翻页条', () => {
     expect(designer.schema.pages.map(page => page.id)).toEqual(['p', 'q'])
     designer.readonly = true
     await settle()
-    expect(['previous-page', 'next-page', 'add-page', 'duplicate-page', 'remove-page'].map(value => button(value).disabled)).toEqual([true, false, true, true, true])
+    expect(['previous-page', 'next-page', 'add-page', 'duplicate-page', 'remove-page'].map(value => isDisabled(button(value)))).toEqual([true, false, true, true, true])
   })
 
   it('翻页条是画布右侧中间的浮动件：预览态不登记它，布局里隐藏 pages 就收起，隐藏别的面板不影响它', async () => {
@@ -232,7 +233,7 @@ describe('工具栏末组', () => {
     designer.settings = { 'toolbar.menubar': false }
     await settle()
     expect([groups().at(-1), frame().regions!.some(item => item.name === 'menubar')]).toEqual([['panels'], true])
-    expect([toolbarItem('panels').disabled, toolbarItem('panels').hasAttribute('data-icon')]).toEqual([false, true])
+    expect([isDisabled(toolbarItem('panels')), toolbarItem('panels').hasAttribute('data-icon')]).toEqual([false, true])
     const menubar = designer.querySelector('xh-menubar')!
     const choose = (menu: string, id: string): void => void menubar.dispatchEvent(new CustomEvent('item-select', { detail: { menu, value: `${menu}/${id}` } }))
     choose('file', 'settings')
@@ -285,7 +286,7 @@ describe('工具栏末组', () => {
     expect([frame().showsPanel('issues'), toolbarItem('panel:issues').getAttribute('aria-pressed')]).toEqual([false, 'false'])
     designer.settingsPolicy = { 'layout.panels.palette': 'locked' }
     await settle()
-    expect([toolbarItem('panel:palette').disabled, toolbarItem('panel:properties').disabled]).toEqual([true, false])
+    expect([isDisabled(toolbarItem('panel:palette')), isDisabled(toolbarItem('panel:properties'))]).toEqual([true, false])
   })
 })
 
@@ -411,7 +412,7 @@ describe('页面设置', () => {
     designer.readonly = false
     designer.mode = 'preview'
     await settle()
-    expect(button().disabled).toBe(true)
+    expect(isDisabled(button())).toBe(true)
   })
 })
 
@@ -642,11 +643,11 @@ describe('对齐、分布与层级', () => {
       expect(groups).toContainEqual(group)
     expect([button('align-menu'), button('layer-menu')]).toEqual([null, null])
     expect([...ALIGN, ...DISTRIBUTE, ...LAYER].filter(id => !button(id)!.hasAttribute('data-icon'))).toEqual([])
-    expect([...ALIGN, ...DISTRIBUTE, ...LAYER].filter(id => !button(id)!.disabled)).toEqual([])
+    expect([...ALIGN, ...DISTRIBUTE, ...LAYER].filter(id => !isDisabled(button(id)!))).toEqual([])
     const rect = designer.addElement('rect', { x: 120, y: 120 })
     designer.select({ elements: ['a', rect.id] })
     await settle()
-    expect([...ALIGN, ...LAYER].filter(id => button(id)!.disabled)).toEqual([])
+    expect([...ALIGN, ...LAYER].filter(id => isDisabled(button(id)!))).toEqual([])
     expect(button('align-left')!.getAttribute('aria-label')).toBe('Align left')
     button('align-left')!.click()
     await settle()

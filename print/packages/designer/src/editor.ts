@@ -35,11 +35,11 @@ import { alignRects, createHistory, createIdAllocator, distributeRects, nextFree
 const NO_EXTENSIONS: readonly PrintCoreExtension[] = []
 
 /** 表格编辑态下选中的部位。 */
-export type PrintTablePart
-  = | { readonly kind: 'column', readonly elementId: string, readonly columnId: string }
-    | { readonly kind: 'header' | 'body', readonly elementId: string }
-    | { readonly kind: 'footerRow', readonly elementId: string, readonly rowId: string }
-    | { readonly kind: 'footerCell', readonly elementId: string, readonly rowId: string, readonly columnId: string }
+export type PrintTablePart =
+  | { readonly kind: 'column', readonly elementId: string, readonly columnId: string }
+  | { readonly kind: 'header' | 'body', readonly elementId: string }
+  | { readonly kind: 'footerRow', readonly elementId: string, readonly rowId: string }
+  | { readonly kind: 'footerCell', readonly elementId: string, readonly rowId: string, readonly columnId: string }
 
 /** 选择：都在当前页面模板的正文与当前显示的页眉页脚变体里；tablePart 只在表格编辑态下出现。 */
 export interface PrintSelection {
@@ -63,11 +63,11 @@ export interface PrintBandView {
 }
 
 /** 编辑模型的变化：文档变化带上历史变化的种类与实际应用的操作；视图变化指当前页面、带区变体或选择变了。 */
-export type PrintEditorChange
-  = | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: PrintDocument, readonly operations: readonly PrintOperation[] }
-    | { readonly kind: 'selection', readonly selection: PrintSelection }
-    | { readonly kind: 'page', readonly pageId: string }
-    | { readonly kind: 'bands', readonly bands: PrintBandView }
+export type PrintEditorChange =
+  | { readonly kind: 'document', readonly cause: HistoryChangeKind, readonly document: PrintDocument, readonly operations: readonly PrintOperation[] }
+  | { readonly kind: 'selection', readonly selection: PrintSelection }
+  | { readonly kind: 'page', readonly pageId: string }
+  | { readonly kind: 'bands', readonly bands: PrintBandView }
 
 export interface PrintEditorOptions {
   readonly document: PrintDocument

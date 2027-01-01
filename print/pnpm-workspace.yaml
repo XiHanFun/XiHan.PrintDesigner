@@ -11,44 +11,44 @@ allowBuilds:
 # 依赖目录（单一版本事实源）。包内一律用 catalog: 引用，升级只改这里一处
 catalog:
   # @xihan-ui：三个包的 devDependencies 用这里的版本；peerDependencies 另写同一范围（宿主装唯一的一份），升级时两处一起改
-  '@xihan-ui/core': ^6.3.0
-  '@xihan-ui/designer-kit': ^6.3.0
-  '@xihan-ui/designer-shell': ^6.3.0
-  '@xihan-ui/expression': ^6.3.0
-  '@xihan-ui/headless': ^6.3.0
-  '@xihan-ui/icons': ^6.3.0
-  '@xihan-ui/pointer': ^6.3.0
-  '@xihan-ui/styles': ^6.3.0
-  '@xihan-ui/viz': ^6.3.0
-  '@xihan-ui/web-components': ^6.3.0
+  '@xihan-ui/core': ^6.4.0
+  '@xihan-ui/designer-kit': ^6.4.0
+  '@xihan-ui/designer-shell': ^6.4.0
+  '@xihan-ui/expression': ^6.4.0
+  '@xihan-ui/headless': ^6.4.0
+  '@xihan-ui/icons': ^6.4.0
+  '@xihan-ui/pointer': ^6.4.0
+  '@xihan-ui/styles': ^6.4.0
+  '@xihan-ui/viz': ^6.4.0
+  '@xihan-ui/web-components': ^6.4.0
   # 开发依赖
-  '@antfu/eslint-config': ^9.5.1
-  '@arethetypeswrong/cli': ^0.18.0
-  '@changesets/cli': ^2.31.0
-  '@types/node': ^24.10.0
+  '@antfu/eslint-config': ^11.0.0
+  '@arethetypeswrong/cli': ^0.18.6
+  '@changesets/cli': ^3.2.0
+  '@types/node': ^24.19.2
   eslint: ^10.17.0
-  jsdom: ^27.0.0
-  oxlint: ^1.88.0
+  jsdom: ~31.2.0
+  oxlint: ^1.100.0
   publint: ^0.3.25
-  tsdown: ~0.22.0
+  tsdown: ~0.23.13
   typescript: ^6.0.3
-  vite: ^8.3.4
-  vitest: ^4.1.12
+  vite: ^8.4.6
+  vitest: ^5.1.2
 
 minimumReleaseAgeExclude:
-  - '@xihan-ui/core@6.3.0'
-  - '@xihan-ui/designer-kit@6.3.0'
-  - '@xihan-ui/designer-shell@6.3.0'
-  - '@xihan-ui/expression@6.3.0'
-  - '@xihan-ui/headless@6.3.0'
-  - '@xihan-ui/icons@6.3.0'
-  - '@xihan-ui/motion@6.3.0'
-  - '@xihan-ui/pointer@6.3.0'
-  - '@xihan-ui/position@6.3.0'
-  - '@xihan-ui/styles@6.3.0'
-  - '@xihan-ui/tokens@6.3.0'
-  - '@xihan-ui/viz@6.3.0'
-  - '@xihan-ui/web-components@6.3.0'
+  - '@xihan-ui/core@6.4.0'
+  - '@xihan-ui/designer-kit@6.4.0'
+  - '@xihan-ui/designer-shell@6.4.0'
+  - '@xihan-ui/expression@6.4.0'
+  - '@xihan-ui/headless@6.4.0'
+  - '@xihan-ui/icons@6.4.0'
+  - '@xihan-ui/motion@6.4.0'
+  - '@xihan-ui/pointer@6.4.0'
+  - '@xihan-ui/position@6.4.0'
+  - '@xihan-ui/styles@6.4.0'
+  - '@xihan-ui/tokens@6.4.0'
+  - '@xihan-ui/viz@6.4.0'
+  - '@xihan-ui/web-components@6.4.0'
 
 overrides:
   # 上游的范围停在有安全公告的 katex 0.16；micromark-extension-math 放宽范围后删掉这一条

@@ -529,7 +529,7 @@ describe('<xh-print-designer>', () => {
     expect([text.type, text.name, text.content, designer.getSelection().elements]).toEqual(['text', '单号', { kind: 'field', field: 'no' }, [text.id]])
     const plain = designer.addElement('text')
     expect([text.x, text.y]).toEqual([plain.x, plain.y])
-    expect((activate(items[1]!.children![0]! as never) as PrintElement & { source: unknown })).toMatchObject({ type: 'image', source: { kind: 'field', field: 'customer.logo' } })
+    expect(activate(items[1]!.children![0]! as never) as PrintElement & { source: unknown }).toMatchObject({ type: 'image', source: { kind: 'field', field: 'customer.logo' } })
     const table = activate(items[2]!) as PrintElement & { dataField: string, columns: { title: string, content: unknown, cellType: string }[] }
     expect([table.type, table.dataField, table.columns.map(column => [column.title, column.content, column.cellType])]).toEqual(['table', 'items', [['货号', { kind: 'field', field: 'sku' }, 'barCode'], ['qty', { kind: 'field', field: 'qty' }, 'text']]])
     expect(activate(items[3]!)).toMatchObject({ type: 'matrixCode', content: { kind: 'field', field: 'trace' } })

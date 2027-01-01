@@ -30,7 +30,7 @@ interface Printed {
 let printed: Printed[] = []
 let observer: MutationObserver
 
-/** iframe 一加载就把它的 print 换成记录并派发 afterprint：jsdom 没有打印对话框。 */
+/** iframe 一插入就把它的 print 换成记录并派发 afterprint，加载后换了窗口再换一次：jsdom 没有打印对话框。 */
 beforeEach(() => {
   printed = []
   observer = new MutationObserver((records) => {
@@ -38,7 +38,7 @@ beforeEach(() => {
       for (const node of Array.from(record.addedNodes)) {
         if (!(node instanceof HTMLIFrameElement))
           continue
-        node.addEventListener('load', () => {
+        const stub = (): void => {
           const win = node.contentWindow!
           win.print = () => {
             const doc = node.contentDocument!
@@ -50,7 +50,9 @@ beforeEach(() => {
             })
             win.dispatchEvent(new Event('afterprint'))
           }
-        })
+        }
+        stub()
+        node.addEventListener('load', stub)
       }
     }
   })

@@ -12,12 +12,12 @@ import { displayText, fillTextTemplate } from '@xihan-ui/core/template'
 import { getFieldValue } from '../data'
 
 /** 取值或格式化未完成的原因：未提供格式化器、格式化器报错、未提供表达式接入点、表达式编译或求值失败、结果不是标量。 */
-export type ValueProblem
-  = | 'formatterUnavailable'
-    | 'formatFailed'
-    | 'expressionUnavailable'
-    | 'expressionFailed'
-    | 'notScalar'
+export type ValueProblem =
+  | 'formatterUnavailable'
+  | 'formatFailed'
+  | 'expressionUnavailable'
+  | 'expressionFailed'
+  | 'notScalar'
 
 /** 取值或格式化的结果；未完成时 `text` 为原值的显示文本或空串，并给出原因。 */
 export interface ValueResult {
