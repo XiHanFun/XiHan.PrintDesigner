@@ -3,3 +3,15 @@ shellEmulator: true
 
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@xihan-ui/core@6.4.0'
+  - '@xihan-ui/expression@6.4.0'
+  - '@xihan-ui/headless@6.4.0'
+  - '@xihan-ui/motion@6.4.0'
+  - '@xihan-ui/pointer@6.4.0'
+  - '@xihan-ui/position@6.4.0'
+  - '@xihan-ui/styles@6.4.0'
+  - '@xihan-ui/tokens@6.4.0'
+  - '@xihan-ui/viz@6.4.0'
+  - '@xihan-ui/web-components@6.4.0'
