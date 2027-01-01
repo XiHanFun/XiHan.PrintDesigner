@@ -10,6 +10,17 @@
 
 只记录使用者能感知的变更，按 **新增 / 调整 / 优化 / 修复 / 移除** 排列，要动手的事写在各版的「升级须知」里。`@xihan-print/core`、`@xihan-print/runtime`、`@xihan-print/designer` 总是同一个版本号一起发布，逐包的完整记录见仓库里各包的 `CHANGELOG.md`。打印客户端与它们同号，改动写在同一版里，条目以「打印客户端」开头。
 
+## v1.3.0（2027-01-02）
+
+跟上 XiHan.UI 6.4.0，确认框的图标换成新样式。
+
+::: warning 升级须知
+- `@xihan-ui/*` 的 peer 范围改为 `^6.4.0`，宿主要把 XiHan.UI 一起升到 6.4.0 及以上
+:::
+
+- **调整** 设计器的确认框直接显示图标，不再垫圆底
+- **修复** 设计器点工具栏把撤销撤到底、重做到头后，焦点丢到页面上，快捷键不起作用
+
 ## v1.2.1（2026-12-22）
 
 - **修复** 设计器显示出来之前用 `startTour()` 开始的新手引导，显示出来后从头重来（见[新手引导](./guide/designer#新手引导)）
@@ -2137,10 +2148,10 @@ import type { RichTextDrop } from '@xihan-ui/core/rich-text'
 import { parseRichTextHtml } from '@xihan-ui/core/rich-text'
 
 /** 旧元素里与迁移有关的三种写法。 */
-export type LegacyHtmlContent
-  = | { kind: 'html', html: string } // 写死的 HTML，或从只返回一个字符串字面量的函数里静态取出的 HTML
-    | { kind: 'field', field: string } // 绑定字段，字段值是 HTML
-    | { kind: 'code', source: string } // 其余的函数源码
+export type LegacyHtmlContent =
+  | { kind: 'html', html: string } // 写死的 HTML，或从只返回一个字符串字面量的函数里静态取出的 HTML
+  | { kind: 'field', field: string } // 绑定字段，字段值是 HTML
+  | { kind: 'code', source: string } // 其余的函数源码
 
 /** 迁移报告里的一条：一个元素一条。 */
 export interface RichTextMigrationEntry {

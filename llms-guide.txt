@@ -1619,10 +1619,10 @@ import type { RichTextDrop } from '@xihan-ui/core/rich-text'
 import { parseRichTextHtml } from '@xihan-ui/core/rich-text'
 
 /** 旧元素里与迁移有关的三种写法。 */
-export type LegacyHtmlContent
-  = | { kind: 'html', html: string } // 写死的 HTML，或从只返回一个字符串字面量的函数里静态取出的 HTML
-    | { kind: 'field', field: string } // 绑定字段，字段值是 HTML
-    | { kind: 'code', source: string } // 其余的函数源码
+export type LegacyHtmlContent =
+  | { kind: 'html', html: string } // 写死的 HTML，或从只返回一个字符串字面量的函数里静态取出的 HTML
+  | { kind: 'field', field: string } // 绑定字段，字段值是 HTML
+  | { kind: 'code', source: string } // 其余的函数源码
 
 /** 迁移报告里的一条：一个元素一条。 */
 export interface RichTextMigrationEntry {
